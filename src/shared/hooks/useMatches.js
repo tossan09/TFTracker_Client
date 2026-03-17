@@ -36,13 +36,17 @@ export function useMatches(patchNumber) {
         body: JSON.stringify(formData),
       });
       if (res.ok) {
-        const newMatch = await res.json();
-        setMatches((prev) => [...prev, newMatch]);
+        await res.json();
+
+        const UpdateResposta = await fetch(
+          `https://localhost:7032/matches/patch/${patchNumber}`,
+        );
+        const updateData = await UpdateResposta.json();
+        setMatches(updateData);
       }
     } catch (err) {
-      console.error("Erro ao adicionar partida:", err);
+      console.error(err);
     }
   };
-
   return { matches, addMatch, deleteMatch };
 }
