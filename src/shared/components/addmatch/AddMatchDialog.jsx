@@ -51,6 +51,7 @@ export default function AddMatchDialog({ open, onClose, onSave }) {
         ...formData,
         patch_id: selectedPatch.id,
         patchNumber: selectedPatch.patch_number,
+        comp_id: "",
       });
     }
   };
