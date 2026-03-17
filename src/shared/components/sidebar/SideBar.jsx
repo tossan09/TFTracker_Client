@@ -23,6 +23,7 @@ import {
   TournamentIcon,
 } from "../StyleIcons";
 
+
 export default function Sidebar({ children }) {
   const theme = useTheme();
 

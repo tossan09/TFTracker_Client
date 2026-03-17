@@ -5,15 +5,17 @@ import {
   Tooltip,
   IconButton,
   DialogContent,
+  Dialog,
+  DialogTitle,
+  DialogActions,
+  Button,
 } from "@mui/material";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
-
 import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-
 import {
   GoldIconHead,
   GoldIconRow,
@@ -30,8 +32,6 @@ import {
 } from "./StyleIcons";
 import { HpIconRow } from "./HpIconRow";
 import { PlacementIconRow } from "./PlacementIconRow";
-
-import { Dialog, DialogTitle, DialogActions, Button } from "@mui/material";
 import { StyledTableCell, StyledTableRow } from "./styleTable";
 import AddMatchDialog from "./addmatch/AddMatchDialog";
 
@@ -236,7 +236,7 @@ export default function MatchFullTable() {
           </TableBody>
         </Table>
       </TableContainer>
-      
+
       <Dialog open={!!openComment} onClose={() => setOpenComment(null)}>
         <DialogTitle>Full Comment</DialogTitle>
         <DialogContent>
