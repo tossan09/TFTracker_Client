@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Select,
   MenuItem,
@@ -34,17 +34,17 @@ import { HpIconRow } from "./HpIconRow";
 import { PlacementIconRow } from "./PlacementIconRow";
 import { StyledTableCell, StyledTableRow } from "./styleTable";
 import AddMatchDialog from "./addmatch/AddMatchDialog";
+import { useMatches } from "../hooks/useMatches";
+import { usePatches } from "../hooks/usePatches";
 
 export default function MatchFullTable() {
-  const [matches, setMatches] = useState([]);
-  const [patchNumber, setPatchNumber] = useState("");
-  const [patches, setPatches] = useState([]);
+  const { patches, patchNumber, setPatchNumber } = usePatches();
+  const [matches, setMatches] = useMatches(patchNumber);
 
   const [openDialog, setOpenDialog] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
 
   const [openAddDialog, setOpenAddDialog] = useState(false);
-
   const [openComment, setOpenComment] = useState(null);
 
   // Função para abrir o Dialog
@@ -85,27 +85,6 @@ export default function MatchFullTable() {
     }
   };
 
-  useEffect(() => {
-    if (patchNumber) {
-      fetch(`https://localhost:7032/matches/patch/${patchNumber}`) // match
-        .then((res) => res.json())
-        .then((data) => setMatches(data))
-        .catch((err) => console.error("Erro ao buscar matches:", err));
-    }
-  }, [patchNumber]);
-
-  useEffect(() => {
-    fetch("https://localhost:7032/api/patches") // patch
-      .then((res) => res.json())
-      .then((data) => {
-        setPatches(data); // iniciar com ultimo patch registrado
-        if (data.length > 0) {
-          const lastPatch = data[0].patch_number;
-          setPatchNumber(lastPatch);
-        }
-      })
-      .catch((err) => console.error("Erro ao buscar patches:", err));
-  }, []);
 
   return (
     <>

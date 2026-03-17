@@ -11,8 +11,8 @@ import {
 import { useState } from "react";
 import FormRowMatches from "./FormRowMatches";
 import BooleanRadio from "./BooleanRadio";
-import { usePatch } from "./hooks/usePatch";
-import { useComps } from "./hooks/useComps";
+import { usePatch } from "../../hooks/usePatch";
+import { useComps } from "../../hooks/useComps";
 
 export default function AddMatchDialog({ open, onClose, onSave }) {
   const [formData, setFormData] = useState({
