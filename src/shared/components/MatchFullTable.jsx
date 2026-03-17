@@ -30,9 +30,13 @@ import {
   CompIcon,
   RemoveMatchIcon,
 } from "./tablesComponents/styledIcons";
+import ConfirmDeleteDialog from "./tablesComponents/ConfirmDeleteDialog";
 import { HpIconRow } from "./tablesComponents/HpIconRow";
 import { PlacementIconRow } from "./tablesComponents/PlacementIconRow";
-import { StyledTableCell, StyledTableRow } from "./tablesComponents/styledTables";
+import {
+  StyledTableCell,
+  StyledTableRow,
+} from "./tablesComponents/styledTables";
 import AddMatchDialog from "./addmatch/AddMatchDialog";
 import { useMatches } from "../hooks/useMatches";
 import { usePatches } from "../hooks/usePatches";
@@ -204,16 +208,12 @@ export default function MatchFullTable() {
       </Dialog>
 
       {/* janela de excluir Partida */}
-      <Dialog open={openDialog} onClose={() => setOpenDialog(false)}>
-        <DialogTitle>Deseja excluir esta partida?</DialogTitle>
-        <DialogActions>
-          <Button onClick={() => setOpenDialog(false)}>Cancel</Button>
-          <Button color="error" onClick={handleConfirmDelete}>
-            {" "}
-            Exclude
-          </Button>
-        </DialogActions>
-      </Dialog>
+      <ConfirmDeleteDialog
+        open={openDialog}
+        onClose={() => setOpenDialog(false)}
+        onConfirm={handleConfirmDelete}
+        title="Deseja excluir essa Partida?"
+      />
 
       {/* janela de Adicionar partida */}
       <AddMatchDialog
