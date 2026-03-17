@@ -39,7 +39,13 @@ import { usePatches } from "../hooks/usePatches";
 
 export default function MatchFullTable() {
   const { patches, patchNumber, setPatchNumber } = usePatches();
-  const [matches, setMatches] = useMatches(patchNumber);
+  const { matches, addMatch, deleteMatch } = useMatches(patchNumber);
+
+  const handleConfirmDelete = async () => {
+    await deleteMatch(selectedId);
+    setOpenDialog(false);
+  };
+  const handleAddMatch = (FormData) => addMatch(FormData)
 
   const [openDialog, setOpenDialog] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
@@ -52,39 +58,6 @@ export default function MatchFullTable() {
     setSelectedId(id);
     setOpenDialog(true);
   };
-
-  // Função para remover partida
-  const handleConfirmDelete = async () => {
-    try {
-      const res = await fetch(`https://localhost:7032/matches/${selectedId}`, {
-        method: "DELETE",
-      });
-      if (res.ok) {
-        setMatches((prev) => prev.filter((m) => m.id !== selectedId));
-      }
-    } catch (err) {
-      console.error(err);
-    }
-    setOpenDialog(false);
-  };
-
-  // funcao para adicionar partida
-  const handleAddMatch = async (formData) => {
-    try {
-      const res = await fetch("https://localhost:7032/matches", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-      if (res.ok) {
-        const newMatch = await res.json();
-        setMatches((prev) => [...prev, newMatch]);
-      }
-    } catch (err) {
-      console.error("Erro ao adicionar partida:", err);
-    }
-  };
-
 
   return (
     <>
@@ -233,6 +206,8 @@ export default function MatchFullTable() {
         <DialogActions>
           <Button onClick={() => setOpenDialog(false)}>Cancelar</Button>
           <Button color="error" onClick={handleConfirmDelete}>
+            {" "}
+            {/* deleteMatch */}
             Excluir
           </Button>
         </DialogActions>
@@ -243,6 +218,7 @@ export default function MatchFullTable() {
         onClose={() => setOpenAddDialog(false)}
         onSave={handleAddMatch}
       />
+      {/* addMatch */}
     </>
   );
 }

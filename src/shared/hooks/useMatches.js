@@ -13,5 +13,36 @@ export function useMatches(patchNumber) {
     }
   }, [patchNumber]);
 
-  return [matches, setMatches];
+  // Função para remover partida
+  const deleteMatch = async () => {
+    try {
+      const res = await fetch(`https://localhost:7032/matches/${id}`, {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        setMatches((prev) => prev.filter((m) => m.id !== id));
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  // funcao para adicionar partida
+  const addMatch = async (formData) => {
+    try {
+      const res = await fetch("https://localhost:7032/matches", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      if (res.ok) {
+        const newMatch = await res.json();
+        setMatches((prev) => [...prev, newMatch]);
+      }
+    } catch (err) {
+      console.error("Erro ao adicionar partida:", err);
+    }
+  };
+
+  return { matches, addMatch, deleteMatch };
 }

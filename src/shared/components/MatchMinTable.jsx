@@ -13,7 +13,7 @@ import { usePatches } from "../hooks/usePatches";
 
 export default function MatchMinTable() {
   const { patches, patchNumber, setPatchNumber } = usePatches();
-  const [matches] = useMatches(patchNumber);
+  const {matches} = useMatches(patchNumber);
 
   return (
     <TableContainer component={Paper} sx={{ maxHeight: 400, overflow: "auto" }}>
