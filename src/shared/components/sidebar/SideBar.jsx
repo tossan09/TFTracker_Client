@@ -21,8 +21,7 @@ import {
   FullMatchIcon,
   PatchSetIcon,
   TournamentIcon,
-} from "../StyleIcons";
-
+} from "../tablesComponents/styledIcons.js";
 
 export default function Sidebar({ children }) {
   const theme = useTheme();

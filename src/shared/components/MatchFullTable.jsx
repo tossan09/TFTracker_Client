@@ -29,10 +29,10 @@ import {
   CommentIcon,
   CompIcon,
   RemoveMatchIcon,
-} from "./StyleIcons";
-import { HpIconRow } from "./HpIconRow";
-import { PlacementIconRow } from "./PlacementIconRow";
-import { StyledTableCell, StyledTableRow } from "./styleTable";
+} from "./tablesComponents/styledIcons";
+import { HpIconRow } from "./tablesComponents/HpIconRow";
+import { PlacementIconRow } from "./tablesComponents/PlacementIconRow";
+import { StyledTableCell, StyledTableRow } from "./tablesComponents/styledTables";
 import AddMatchDialog from "./addmatch/AddMatchDialog";
 import { useMatches } from "../hooks/useMatches";
 import { usePatches } from "../hooks/usePatches";
@@ -45,7 +45,7 @@ export default function MatchFullTable() {
     await deleteMatch(selectedId);
     setOpenDialog(false);
   };
-  const handleAddMatch = (FormData) => addMatch(FormData)
+  const handleAddMatch = (FormData) => addMatch(FormData);
 
   const [openDialog, setOpenDialog] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
@@ -61,6 +61,7 @@ export default function MatchFullTable() {
 
   return (
     <>
+      {/* cabecalho da tabela */}
       <TableContainer
         component={Paper}
         sx={{ maxHeight: 500, overflow: "auto" }}
@@ -131,6 +132,7 @@ export default function MatchFullTable() {
               </StyledTableCell>
             </TableRow>
           </TableHead>
+          {/* linhas da tabela */}
           <TableBody>
             {matches.map((m) => (
               <StyledTableRow key={m.id}>
@@ -144,7 +146,6 @@ export default function MatchFullTable() {
                     </IconButton>
                   </Tooltip>
                 </StyledTableCell>
-
                 <StyledTableCell>{m.patchnumber}</StyledTableCell>
                 <StyledTableCell>{m.compname}</StyledTableCell>
                 <StyledTableCell>
@@ -189,6 +190,7 @@ export default function MatchFullTable() {
         </Table>
       </TableContainer>
 
+      {/* janela de comentario */}
       <Dialog open={!!openComment} onClose={() => setOpenComment(null)}>
         <DialogTitle>Full Comment</DialogTitle>
         <DialogContent>
@@ -197,28 +199,28 @@ export default function MatchFullTable() {
           </p>
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setOpenComment(null)}>Fechar</Button>
+          <Button onClick={() => setOpenComment(null)}>Close</Button>
         </DialogActions>
       </Dialog>
 
+      {/* janela de excluir Partida */}
       <Dialog open={openDialog} onClose={() => setOpenDialog(false)}>
         <DialogTitle>Deseja excluir esta partida?</DialogTitle>
         <DialogActions>
-          <Button onClick={() => setOpenDialog(false)}>Cancelar</Button>
+          <Button onClick={() => setOpenDialog(false)}>Cancel</Button>
           <Button color="error" onClick={handleConfirmDelete}>
             {" "}
-            {/* deleteMatch */}
-            Excluir
+            Exclude
           </Button>
         </DialogActions>
       </Dialog>
 
+      {/* janela de Adicionar partida */}
       <AddMatchDialog
         open={openAddDialog}
         onClose={() => setOpenAddDialog(false)}
         onSave={handleAddMatch}
       />
-      {/* addMatch */}
     </>
   );
 }

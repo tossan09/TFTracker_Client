@@ -5,15 +5,19 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import { CompIcon, CommentIcon, PlacementIcon } from "./StyleIcons";
-import { PlacementIconRow } from "./PlacementIconRow";
-import { StyledTableCell, StyledTableRow } from "./styleTable";
+import {
+  CompIcon,
+  CommentIcon,
+  PlacementIcon,
+} from "./tablesComponents/styledIcons";
+import { PlacementIconRow } from "./tablesComponents/PlacementIconRow";
+import { StyledTableCell, StyledTableRow } from "./tablesComponents/styledTables";
 import { useMatches } from "../hooks/useMatches";
 import { usePatches } from "../hooks/usePatches";
 
 export default function MatchMinTable() {
   const { patches, patchNumber, setPatchNumber } = usePatches();
-  const {matches} = useMatches(patchNumber);
+  const { matches } = useMatches(patchNumber);
 
   return (
     <TableContainer component={Paper} sx={{ maxHeight: 400, overflow: "auto" }}>
@@ -50,6 +54,7 @@ export default function MatchMinTable() {
             </StyledTableCell>
           </TableRow>
         </TableHead>
+        {/* linhas da tabela */}
         <TableBody>
           {matches.map((m) => (
             <StyledTableRow key={m.id}>
@@ -59,14 +64,12 @@ export default function MatchMinTable() {
                 <PlacementIconRow value={m.placement} />
               </StyledTableCell>
               <StyledTableCell>
-                  {m.comment && m.comment.length > 25 ? (
-                    <>
-                      {m.comment.slice(0, 25)}...
-                    </>
-                  ) : (
-                    m.comment
-                  )}
-                </StyledTableCell>
+                {m.comment && m.comment.length > 25 ? (
+                  <>{m.comment.slice(0, 25)}...</>
+                ) : (
+                  m.comment
+                )}
+              </StyledTableCell>
             </StyledTableRow>
           ))}
         </TableBody>

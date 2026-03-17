@@ -1,7 +1,6 @@
-import { useState , useEffect} from "react";
+import { useState, useEffect } from "react";
 
 export function usePatches() {
-
   const [patches, setPatches] = useState([]);
   const [patchNumber, setPatchNumber] = useState("");
 

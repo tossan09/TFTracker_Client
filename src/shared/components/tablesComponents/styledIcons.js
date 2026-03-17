@@ -16,7 +16,6 @@ import FirstPageIcon from "@mui/icons-material/FirstPage";
 import LastPageIcon from "@mui/icons-material/LastPage";
 import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
 import TocIcon from "@mui/icons-material/Toc";
-// streak icons
 
 export const XpIconHead = styled(DoubleArrowIcon)(() => ({
   verticalAlign: "middle",
@@ -44,11 +43,6 @@ export const PlacementIcon = styled(BarChartIcon)(() => ({
   verticalAlign: "middle",
 }));
 
-// edit
-export const BoolTrueIcon = CheckIcon;
-
-export const BoolFalseIcon = ClearIcon;
-
 export const CompIcon = styled(ClearAllTwoToneIcon)(() => ({
   verticalAlign: "middle",
 }));
@@ -56,12 +50,13 @@ export const CommentIcon = styled(ShortTextIcon)(() => ({
   verticalAlign: "middle",
 }));
 
+// edit
+export const BoolTrueIcon = CheckIcon;
+export const BoolFalseIcon = ClearIcon;
 export const AddMatchIcon = AddIcon;
-
 export const RemoveMatchIcon = RemoveIcon;
 
 // sidebar icons
-
 export const HomeIcon = DataUsageIcon;
 export const MatchIcon = FirstPageIcon;
 export const FullMatchIcon = LastPageIcon;

@@ -6,15 +6,15 @@ export function useMatches(patchNumber) {
 
   useEffect(() => {
     if (patchNumber) {
-      fetch(`https://localhost:7032/matches/patch/${patchNumber}`) // match
+      fetch(`https://localhost:7032/matches/patch/${patchNumber}`)
         .then((res) => res.json())
         .then((data) => setMatches(data))
         .catch((err) => console.error("Erro ao buscar matches:", err));
     }
   }, [patchNumber]);
 
-  // Função para remover partida
-  const deleteMatch = async () => {
+  // remover partida
+  const deleteMatch = async (id) => {
     try {
       const res = await fetch(`https://localhost:7032/matches/${id}`, {
         method: "DELETE",
@@ -27,7 +27,7 @@ export function useMatches(patchNumber) {
     }
   };
 
-  // funcao para adicionar partida
+  // adicionar partida
   const addMatch = async (formData) => {
     try {
       const res = await fetch("https://localhost:7032/matches", {
