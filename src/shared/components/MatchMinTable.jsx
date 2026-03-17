@@ -58,7 +58,15 @@ export default function MatchMinTable() {
               <StyledTableCell>
                 <PlacementIconRow value={m.placement} />
               </StyledTableCell>
-              <StyledTableCell>{m.comment}</StyledTableCell>
+              <StyledTableCell>
+                  {m.comment && m.comment.length > 25 ? (
+                    <>
+                      {m.comment.slice(0, 25)}...
+                    </>
+                  ) : (
+                    m.comment
+                  )}
+                </StyledTableCell>
             </StyledTableRow>
           ))}
         </TableBody>
