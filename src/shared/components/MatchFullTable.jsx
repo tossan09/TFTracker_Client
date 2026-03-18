@@ -30,7 +30,7 @@ import {
   CompIcon,
   RemoveMatchIcon,
 } from "./tablesComponents/styledIcons";
-import ConfirmDeleteDialog from "./tablesComponents/ConfirmDeleteDialog";
+import ConfirmDialog from "./tablesComponents/ConfirmDialog";
 import { HpIconRow } from "./tablesComponents/HpIconRow";
 import { PlacementIconRow } from "./tablesComponents/PlacementIconRow";
 import {
@@ -208,11 +208,13 @@ export default function MatchFullTable() {
       </Dialog>
 
       {/* janela de excluir Partida */}
-      <ConfirmDeleteDialog
+      <ConfirmDialog
         open={openDialog}
         onClose={() => setOpenDialog(false)}
         onConfirm={handleConfirmDelete}
         title="Deseja excluir essa Partida?"
+        confirmLabel ="Exclude"
+        confirmColor = "error"
       />
 
       {/* janela de Adicionar partida */}

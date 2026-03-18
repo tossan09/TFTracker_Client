@@ -1,18 +1,20 @@
 import { Dialog, DialogTitle, DialogActions, Button } from "@mui/material";
 
-export default function ConfirmDeleteDialog({
+export default function ConfirmDialog({
   open,
   onClose,
   onConfirm,
-  title = "Deseja excluir esse item?",
+  title = "",
+  confirmLabel = "",
+  confirmColor = "",
 }) {
   return (
     <Dialog open={open} onClose={onClose}>
       <DialogTitle>{title}</DialogTitle>
       <DialogActions>
         <Button onClick={onClose}>Cancel</Button>
-        <Button color="error" onClick={onConfirm}>
-          Exclude
+        <Button color={confirmColor} onClick={onConfirm}>
+          {confirmLabel}
         </Button>
       </DialogActions>
     </Dialog>
