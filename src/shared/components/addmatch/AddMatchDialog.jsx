@@ -13,6 +13,7 @@ import FormRowMatches from "./FormRowMatches";
 import BooleanRadio from "./BooleanRadio";
 import { usePatch } from "../../hooks/usePatch";
 import { useComps } from "../../hooks/useComps";
+import ConfirmDialog from "../tablesComponents/ConfirmDialog";
 
 export default function AddMatchDialog({ open, onClose, onSave }) {
   const [formData, setFormData] = useState({
@@ -55,6 +56,8 @@ export default function AddMatchDialog({ open, onClose, onSave }) {
       });
     }
   };
+  // dialog
+  const [openDialog, setOpenDialog] = useState(false);
 
   return (
     <Dialog open={open} onClose={onClose}>
@@ -188,19 +191,27 @@ export default function AddMatchDialog({ open, onClose, onSave }) {
           />
         </FormRowMatches>
       </DialogContent>
+
       <DialogActions>
         <Button onClick={onClose} color="error">
           Cancel
         </Button>
-        <Button
-          onClick={() => {
-            onSave(formData);
-            onClose();
-          }}
-          color="success"
-        >
+        <Button onClick={() => setOpenDialog(true)} color="success">
           Save
         </Button>
+
+        <ConfirmDialog
+          open={openDialog}
+          onClose={() => setOpenDialog(false)}
+          onConfirm={() => {
+            onSave(formData);
+            setOpenDialog(false);
+            onClose();
+          }}
+          title="Deseja Adicionar essa Partida?"
+          confirmLabel="Add"
+          confirmColor="success"
+        />
       </DialogActions>
     </Dialog>
   );
