@@ -20,12 +20,12 @@ export default function AddMatchDialog({ open, onClose, onSave }) {
     patchnumber: "",
     comp_id: "",
     placement: "",
-    finallevel: "",
-    goldstage32: "",
-    goldstage41: "",
-    hpstage32: "",
-    forced: "",
-    contested: "",
+    finallevel: null,
+    goldstage32: null,
+    goldstage41: null,
+    hpstage32: null,
+    forced: false,
+    contested: false,
     comment: "",
   });
 
@@ -50,7 +50,7 @@ export default function AddMatchDialog({ open, onClose, onSave }) {
       setFormData({
         ...formData,
         patch_id: selectedPatch.id,
-        patchNumber: selectedPatch.patch_number,
+        patchnumber: selectedPatch.patch_number,
         comp_id: "",
       });
     }
@@ -113,7 +113,7 @@ export default function AddMatchDialog({ open, onClose, onSave }) {
         <FormRowMatches label="Final Level">
           <Select
             name="finallevel"
-            value={formData.finallevel}
+            value={formData.finallevel ?? ""}
             onChange={handleChange}
             sx={{ width: 200 }}
           >
@@ -129,7 +129,7 @@ export default function AddMatchDialog({ open, onClose, onSave }) {
           <TextField
             type="text"
             name="goldstage32"
-            value={formData.goldstage32}
+            value={formData.goldstage32 ?? ""}
             onChange={handleChange}
             sx={{ width: 200 }}
           />
@@ -139,7 +139,7 @@ export default function AddMatchDialog({ open, onClose, onSave }) {
           <TextField
             type="text"
             name="goldstage41"
-            value={formData.goldstage41}
+            value={formData.goldstage41 ?? ""}
             onChange={handleChange}
             sx={{ width: 200 }}
           />
@@ -148,7 +148,7 @@ export default function AddMatchDialog({ open, onClose, onSave }) {
         <FormRowMatches label="Health stage 3-2">
           <Select
             name="hpstage32"
-            value={formData.hpstage32}
+            value={formData.hpstage32 ?? ""}
             onChange={handleChange}
             sx={{ width: 200 }}
           >
@@ -179,7 +179,7 @@ export default function AddMatchDialog({ open, onClose, onSave }) {
         <FormRowMatches label="Comentário">
           <TextField
             name="comment"
-            value={formData.comment}
+            value={formData.comment ?? ""}
             onChange={handleChange}
             multiline
             minRows={3}
