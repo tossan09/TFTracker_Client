@@ -9,6 +9,8 @@ import {
   DialogTitle,
   DialogActions,
   Button,
+  Alert,
+  Snackbar,
 } from "@mui/material";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -45,11 +47,47 @@ export default function MatchFullTable() {
   const { patches, patchNumber, setPatchNumber } = usePatches();
   const { matches, addMatch, deleteMatch } = useMatches(patchNumber);
 
-  const handleConfirmDelete = async () => {
-    await deleteMatch(selectedId);
-    setOpenDialog(false);
+  const [alert, setAlert] = useState({
+    open: false,
+    message: "",
+    severity: "",
+    variant: "",
+  });
+
+  // del & alert
+  const handleConfirmDelete = async (id) => {
+    const d = await deleteMatch(selectedId);
+    if (d) {
+      setOpenDialog(false);
+      setAlert({
+        open: true,
+        message: "Partida Excluida com sucesso!",
+        severity: "info",
+        variant: "filled",
+      });
+    }
   };
-  const handleAddMatch = (FormData) => addMatch(FormData);
+
+  // add & alert
+  const handleAddMatch = async (FormData) => {
+    const a = await addMatch(FormData);
+    if (a === false) {
+      setOpenAddDialog(true);
+      setAlert({
+        open: true,
+        message: "Campos obrigatórios não preenchidos!",
+        severity: "error",
+        variant: "filled",
+      });
+    } else {
+      setAlert({
+        open: true,
+        message: "Partida Adicionada!",
+        severity: "success",
+        variant: "filled",
+      });
+    }
+  };
 
   const [openDialog, setOpenDialog] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
@@ -57,7 +95,7 @@ export default function MatchFullTable() {
   const [openAddDialog, setOpenAddDialog] = useState(false);
   const [openComment, setOpenComment] = useState(null);
 
-  // Função para abrir o Dialog
+  // abrir dialog
   const handleOpenDialog = (id) => {
     setSelectedId(id);
     setOpenDialog(true);
@@ -213,8 +251,8 @@ export default function MatchFullTable() {
         onClose={() => setOpenDialog(false)}
         onConfirm={handleConfirmDelete}
         title="Deseja excluir essa Partida?"
-        confirmLabel ="Exclude"
-        confirmColor = "error"
+        confirmLabel="Exclude"
+        confirmColor="error"
       />
 
       {/* janela de Adicionar partida */}
@@ -223,6 +261,24 @@ export default function MatchFullTable() {
         onClose={() => setOpenAddDialog(false)}
         onSave={handleAddMatch}
       />
+
+      {/* janela Alert*/}
+      <Snackbar
+        open={alert.open}
+        autoHideDuration={5000}
+        onClose={() => setAlert({ ...alert, open: false })}
+        anchorOrigin={{ vertical: "top", horizontal: "center" }}
+      >
+        <Alert
+          onClose={() => setAlert({ ...alert, open: false })}
+          message={alert.message}
+          severity={alert.severity}
+          variant={alert.variant}
+          sx={{ width: "100%" }}
+        >
+          {alert.message}
+        </Alert>
+      </Snackbar>
     </>
   );
 }

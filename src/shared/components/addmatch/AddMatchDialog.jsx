@@ -196,22 +196,12 @@ export default function AddMatchDialog({ open, onClose, onSave }) {
         <Button onClick={onClose} color="error">
           Cancel
         </Button>
-        <Button onClick={() => setOpenDialog(true)} color="success">
+        <Button onClick={() => {
+          onSave(formData);
+          onClose();
+        }} color="success">
           Save
         </Button>
-
-        <ConfirmDialog
-          open={openDialog}
-          onClose={() => setOpenDialog(false)}
-          onConfirm={() => {
-            onSave(formData);
-            setOpenDialog(false);
-            onClose();
-          }}
-          title="Deseja Adicionar essa Partida?"
-          confirmLabel="Add"
-          confirmColor="success"
-        />
       </DialogActions>
     </Dialog>
   );
