@@ -6,11 +6,18 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-
 import {
   StyledTableCell,
   StyledTableRow,
 } from "../components/tablesComponents/styledTables";
+import { IconButton, Tooltip } from "@mui/material";
+import {
+  AddTraitIcon,
+  RemoveMatchIcon,
+  CompsIcon,
+  HomeIcon,
+  SaveItemIcon,
+} from "./tablesComponents/styledIcons";
 
 export default function CompFullTable() {
   const [comps, setComps] = useState([]);
@@ -23,18 +30,43 @@ export default function CompFullTable() {
   });
 
   return (
-    <TableContainer component={Paper} sx={{ maxHeight: 400, overflow: "auto" }}>
+    <TableContainer
+      component={Paper}
+      sx={{ maxHeight: 450, maxWidth: 600, overflow: "auto" }}
+    >
       <Table stickyHeader sx={{ minWidth: 600 }} aria-label="matches min table">
         <TableHead>
           <TableRow>
-            <StyledTableCell>Name</StyledTableCell>
-            <StyledTableCell>Traits</StyledTableCell>
-            <StyledTableCell>Style</StyledTableCell>
+            <StyledTableCell align="center">
+              <Tooltip title="Adicionar Composição">
+                <IconButton color="primary">
+                  <SaveItemIcon />
+                </IconButton>
+              </Tooltip>
+            </StyledTableCell>
+            <StyledTableCell>
+              Name <CompsIcon />
+            </StyledTableCell>
+            <StyledTableCell>
+              Traits
+              <AddTraitIcon />
+            </StyledTableCell>
+            <StyledTableCell>
+              Style
+              <HomeIcon />
+            </StyledTableCell>
           </TableRow>
         </TableHead>
         <TableBody>
           {comps.map((c) => (
             <StyledTableRow key={c.id}>
+              <StyledTableCell align="center">
+                <Tooltip title="Excluir Composição">
+                  <IconButton color="error">
+                    <RemoveMatchIcon />
+                  </IconButton>
+                </Tooltip>
+              </StyledTableCell>
               <StyledTableCell>{c.name}</StyledTableCell>
               <StyledTableCell>{c.traits}</StyledTableCell>
               <StyledTableCell>{c.style}</StyledTableCell>

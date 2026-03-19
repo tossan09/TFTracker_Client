@@ -11,7 +11,10 @@ import {
   PlacementIcon,
 } from "./tablesComponents/styledIcons";
 import { PlacementIconRow } from "./tablesComponents/PlacementIconRow";
-import { StyledTableCell, StyledTableRow } from "./tablesComponents/styledTables";
+import {
+  StyledTableCell,
+  StyledTableRow,
+} from "./tablesComponents/styledTables";
 import { useMatches } from "../hooks/useMatches";
 import { usePatches } from "../hooks/usePatches";
 
@@ -43,9 +46,15 @@ export default function MatchMinTable() {
                 ))}
               </Select>
             </StyledTableCell>
-            <StyledTableCell>
-              Comp <CompIcon />
+            <StyledTableCell
+              component={Link}
+              to="/Comps"
+              sx={{ textDecoration: "none", color: "inherit" }}
+            >
+              Comp
+              <CompIcon />
             </StyledTableCell>
+
             <StyledTableCell>
               Placement <PlacementIcon />
             </StyledTableCell>

@@ -10,6 +10,9 @@ import ShortTextIcon from "@mui/icons-material/ShortText";
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import BarChartIcon from "@mui/icons-material/BarChart";
+import SaveIcon from "@mui/icons-material/Save";
+//comp table
+import BookmarkIcon from "@mui/icons-material/Bookmark";
 //sidebar icons
 import DataUsageIcon from "@mui/icons-material/DataUsage";
 import FirstPageIcon from "@mui/icons-material/FirstPage";
@@ -53,9 +56,8 @@ export const CommentIcon = styled(ShortTextIcon)(() => ({
 // edit
 export const BoolTrueIcon = CheckIcon;
 export const BoolFalseIcon = ClearIcon;
-export const AddMatchIcon = AddIcon;
 export const RemoveMatchIcon = RemoveIcon;
-
+export const SaveItemIcon = SaveIcon;
 // sidebar icons
 export const HomeIcon = DataUsageIcon;
 export const MatchIcon = FirstPageIcon;
@@ -63,3 +65,6 @@ export const FullMatchIcon = LastPageIcon;
 export const CompsIcon = ClearAllTwoToneIcon;
 export const PatchSetIcon = TocIcon;
 export const TournamentIcon = EmojiEventsIcon;
+
+// tableComp Icons
+export const AddTraitIcon = AddIcon;

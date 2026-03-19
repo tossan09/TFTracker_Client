@@ -26,7 +26,7 @@ import {
   XpIconRow,
   BoolTrueIcon,
   PlacementIcon,
-  AddMatchIcon,
+  SaveItemIcon,
   BoolFalseIcon,
   CommentIcon,
   CompIcon,
@@ -42,6 +42,7 @@ import {
 import AddMatchDialog from "./addmatch/AddMatchDialog";
 import { useMatches } from "../hooks/useMatches";
 import { usePatches } from "../hooks/usePatches";
+import { Link } from "react-router-dom";
 
 export default function MatchFullTable() {
   const { patches, patchNumber, setPatchNumber } = usePatches();
@@ -106,7 +107,7 @@ export default function MatchFullTable() {
       {/* cabecalho da tabela */}
       <TableContainer
         component={Paper}
-        sx={{ maxHeight: 500, overflow: "auto" }}
+        sx={{ maxHeight: 450, overflow: "auto" }}
       >
         <Table sx={{ minWidth: 900 }} aria-label="matches full table">
           <TableHead>
@@ -117,7 +118,7 @@ export default function MatchFullTable() {
                     color="primary"
                     onClick={() => setOpenAddDialog(true)}
                   >
-                    <AddMatchIcon />
+                    <SaveItemIcon />
                   </IconButton>
                 </Tooltip>
               </StyledTableCell>
@@ -141,10 +142,15 @@ export default function MatchFullTable() {
                   ))}
                 </Select>
               </StyledTableCell>
-              <StyledTableCell>
+              <StyledTableCell
+                component={Link}
+                to="/Comps"
+                sx={{ textDecoration: "none", color: "inherit" }}
+              >
                 Comp
                 <CompIcon />
               </StyledTableCell>
+
               <StyledTableCell>
                 Placement
                 <PlacementIcon />
