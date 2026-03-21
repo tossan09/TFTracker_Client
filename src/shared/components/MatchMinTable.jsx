@@ -17,6 +17,7 @@ import {
 } from "./tablesComponents/styledTables";
 import { useMatches } from "../hooks/useMatches";
 import { usePatches } from "../hooks/usePatches";
+import { Link } from "react-router-dom";
 
 export default function MatchMinTable() {
   const { patches, patchNumber, setPatchNumber } = usePatches();
@@ -46,13 +47,13 @@ export default function MatchMinTable() {
                 ))}
               </Select>
             </StyledTableCell>
-            <StyledTableCell
-              component={Link}
-              to="/Comps"
-              sx={{ textDecoration: "none", color: "inherit" }}
-            >
-              Comp
-              <CompIcon />
+            <StyledTableCell>
+              <Link
+                to="/Comps"
+                style={{ textDecoration: "none", color: "inherit" }}
+              >
+                Comp <CompIcon />
+              </Link>
             </StyledTableCell>
 
             <StyledTableCell>

@@ -48,6 +48,7 @@ export default function MatchFullTable() {
   const { patches, patchNumber, setPatchNumber } = usePatches();
   const { matches, addMatch, deleteMatch } = useMatches(patchNumber);
 
+  //props alert
   const [alert, setAlert] = useState({
     open: false,
     message: "",
@@ -142,13 +143,13 @@ export default function MatchFullTable() {
                   ))}
                 </Select>
               </StyledTableCell>
-              <StyledTableCell
-                component={Link}
-                to="/Comps"
-                sx={{ textDecoration: "none", color: "inherit" }}
-              >
-                Comp
-                <CompIcon />
+              <StyledTableCell>
+                <Link
+                  to="/Comps"
+                  style={{ textDecoration: "none", color: "inherit" }}
+                >
+                  Comp <CompIcon />
+                </Link>
               </StyledTableCell>
 
               <StyledTableCell>

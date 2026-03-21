@@ -13,22 +13,23 @@ import FormRowMatches from "./FormRowMatches";
 import BooleanRadio from "./BooleanRadio";
 import { usePatch } from "../../hooks/usePatch";
 import { useComps } from "../../hooks/useComps";
-import ConfirmDialog from "../tablesComponents/ConfirmDialog";
+
+const initialFormData = {
+  patch_id: "",
+  patchnumber: "",
+  comp_id: "",
+  placement: "",
+  finallevel: null,
+  goldstage32: null,
+  goldstage41: null,
+  hpstage32: null,
+  forced: false,
+  contested: false,
+  comment: "",
+};
 
 export default function AddMatchDialog({ open, onClose, onSave }) {
-  const [formData, setFormData] = useState({
-    patch_id: "",
-    patchnumber: "",
-    comp_id: "",
-    placement: "",
-    finallevel: null,
-    goldstage32: null,
-    goldstage41: null,
-    hpstage32: null,
-    forced: false,
-    contested: false,
-    comment: "",
-  });
+  const [formData, setFormData] = useState(initialFormData);
 
   const patches = usePatch();
   const selectedPatch = patches.find((p) => p.id === formData.patch_id);
@@ -56,8 +57,12 @@ export default function AddMatchDialog({ open, onClose, onSave }) {
       });
     }
   };
-  // dialog
-  const [openDialog, setOpenDialog] = useState(false);
+
+  // resetar form quando fecha
+  const handleCloseDialog = () => {
+    setFormData(initialFormData);
+    onClose();
+  };
 
   return (
     <Dialog open={open} onClose={onClose}>
@@ -193,13 +198,16 @@ export default function AddMatchDialog({ open, onClose, onSave }) {
       </DialogContent>
 
       <DialogActions>
-        <Button onClick={onClose} color="error">
+        <Button onClick={handleCloseDialog} color="error">
           Cancel
         </Button>
-        <Button onClick={() => {
-          onSave(formData);
-          onClose();
-        }} color="success">
+        <Button
+          onClick={() => {
+            onSave(formData);
+            handleCloseDialog();
+          }}
+          color="success"
+        >
           Save
         </Button>
       </DialogActions>
