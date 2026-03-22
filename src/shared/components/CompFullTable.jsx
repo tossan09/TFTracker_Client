@@ -7,8 +7,8 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import {
-  StyledTableCell,
-  StyledTableRow,
+  StyledTableCellComp,
+  StyledTableRowComp,
 } from "../components/tablesComponents/styledTables";
 import { IconButton, Tooltip } from "@mui/material";
 import {
@@ -37,40 +37,40 @@ export default function CompFullTable() {
       <Table stickyHeader sx={{ minWidth: 600 }} aria-label="matches min table">
         <TableHead>
           <TableRow>
-            <StyledTableCell align="center">
+            <StyledTableCellComp align="center">
               <Tooltip title="Adicionar Composição">
                 <IconButton color="primary">
                   <SaveItemIcon />
                 </IconButton>
               </Tooltip>
-            </StyledTableCell>
-            <StyledTableCell>
+            </StyledTableCellComp>
+            <StyledTableCellComp>
               Name <CompsIcon />
-            </StyledTableCell>
-            <StyledTableCell>
+            </StyledTableCellComp>
+            <StyledTableCellComp>
               Traits
               <AddTraitIcon />
-            </StyledTableCell>
-            <StyledTableCell>
+            </StyledTableCellComp>
+            <StyledTableCellComp>
               Style
               <HomeIcon />
-            </StyledTableCell>
+            </StyledTableCellComp>
           </TableRow>
         </TableHead>
         <TableBody>
           {comps.map((c) => (
-            <StyledTableRow key={c.id}>
-              <StyledTableCell align="center">
+            <StyledTableRowComp key={c.id}>
+              <StyledTableCellComp align="center">
                 <Tooltip title="Excluir Composição">
                   <IconButton color="error">
                     <RemoveMatchIcon />
                   </IconButton>
                 </Tooltip>
-              </StyledTableCell>
-              <StyledTableCell>{c.name}</StyledTableCell>
-              <StyledTableCell>{c.traits}</StyledTableCell>
-              <StyledTableCell>{c.style}</StyledTableCell>
-            </StyledTableRow>
+              </StyledTableCellComp>
+              <StyledTableCellComp>{c.name}</StyledTableCellComp>
+              <StyledTableCellComp>{c.traits}</StyledTableCellComp>
+              <StyledTableCellComp>{c.style}</StyledTableCellComp>
+            </StyledTableRowComp>
           ))}
         </TableBody>
       </Table>
