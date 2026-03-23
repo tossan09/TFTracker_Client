@@ -1,8 +1,5 @@
-import CompFullTable from "../shared/components/CompFullTable";
-
+import CompMinTable from "../shared/components/CompMinTable";
 
 export default function CompPage() {
-    return (
-        <CompFullTable />
-    )
+  return <CompMinTable />;
 }
