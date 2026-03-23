@@ -15,7 +15,7 @@ export function useMatches(patchNumber) {
   }, [patchNumber]);
 
   // remover partida
-  const deleteMatch = async () => {
+  const deleteMatch = async (id) => {
     try {
       const res = await fetch(`https://localhost:7032/matches/${id}`, {
         method: "DELETE",
