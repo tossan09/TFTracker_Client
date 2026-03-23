@@ -1,16 +1,21 @@
-import { useEffect, useState } from "react";
-
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import Paper from "@mui/material/Paper";
+import { useSets } from "../hooks/useSets";
+import { useCompBySet } from "../hooks/useCompBySet";
+import {
+  Table,
+  TableBody,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
+  IconButton,
+  MenuItem,
+  Select,
+  Tooltip,
+} from "@mui/material";
 import {
   StyledTableCellComp,
   StyledTableRowComp,
 } from "../components/tablesComponents/styledTables";
-import { IconButton, Tooltip } from "@mui/material";
 import {
   AddTraitIcon,
   RemoveMatchIcon,
@@ -20,21 +25,12 @@ import {
 } from "./tablesComponents/styledIcons";
 
 export default function CompFullTable() {
-  const [comps, setComps] = useState([]);
-
-  useEffect(() => {
-    fetch(`https://localhost:7032/comps`)
-      .then((res) => res.json())
-      .then((data) => setComps(data))
-      .catch((err) => console.error("Erro ao buscar comps:", err));
-  });
+  const { sets, setId, setSetId } = useSets();
+  const { comps } = useCompBySet(setId);
 
   return (
-    <TableContainer
-      component={Paper}
-      sx={{ maxHeight: 450, maxWidth: 600, overflow: "auto" }}
-    >
-      <Table stickyHeader sx={{ minWidth: 600 }} aria-label="matches min table">
+    <TableContainer component={Paper} sx={{ maxHeight: 450, overflow: "auto" }}>
+      <Table stickyHeader sx={{ minWidth: 600 }} aria-label="comps table">
         <TableHead>
           <TableRow>
             <StyledTableCellComp align="center">
@@ -44,19 +40,37 @@ export default function CompFullTable() {
                 </IconButton>
               </Tooltip>
             </StyledTableCellComp>
+
+            {/* Coluna Set */}
+            <StyledTableCellComp align="center">
+              <Select
+                value={setId}
+                onChange={(e) => setSetId(e.target.value)}
+                size="small"
+                displayEmpty
+                renderValue={() => "Set"}
+                sx={{ color: "black", bgcolor: "white" }}
+              >
+                {sets.map((s) => (
+                  <MenuItem key={s.id} value={s.setNumber}>
+                    {s.setNumber}
+                  </MenuItem>
+                ))}
+              </Select>
+            </StyledTableCellComp>
+
             <StyledTableCellComp>
               Name <CompsIcon />
             </StyledTableCellComp>
             <StyledTableCellComp>
-              Traits
-              <AddTraitIcon />
+              Traits <AddTraitIcon />
             </StyledTableCellComp>
             <StyledTableCellComp>
-              Style
-              <HomeIcon />
+              Style <HomeIcon />
             </StyledTableCellComp>
           </TableRow>
         </TableHead>
+
         <TableBody>
           {comps.map((c) => (
             <StyledTableRowComp key={c.id}>
@@ -67,6 +81,7 @@ export default function CompFullTable() {
                   </IconButton>
                 </Tooltip>
               </StyledTableCellComp>
+              <StyledTableCellComp>{c.setNumber}</StyledTableCellComp>
               <StyledTableCellComp>{c.name}</StyledTableCellComp>
               <StyledTableCellComp>{c.traits}</StyledTableCellComp>
               <StyledTableCellComp>{c.style}</StyledTableCellComp>
