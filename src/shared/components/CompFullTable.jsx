@@ -25,12 +25,13 @@ import {
   HomeIcon,
   SaveItemIcon,
 } from "./tablesComponents/styledIcons";
+import AddCompDialog from "./addComp/addCompDialog";
 import { useState } from "react";
 import ConfirmDialog from "./tablesComponents/ConfirmDialog";
 
 export default function CompFullTable() {
   const { sets, setId, setSetId } = useSets();
-  const { comps, deleteComp } = useCompBySet(setId);
+  const { comps, deleteComp, addComp } = useCompBySet(setId);
 
   //props alert
   const [alert, setAlert] = useState({
@@ -39,6 +40,27 @@ export default function CompFullTable() {
     severity: "",
     variant: "",
   });
+
+  // add & alert
+  const handleAddComp = async (FormData) => {
+    const a = await addComp(FormData);
+    if (a === false) {
+      setOpenAddDialog(true);
+      setAlert({
+        open: true,
+        message: "Campos obrigatórios não preenchidos!",
+        severity: "error",
+        variant: "filled",
+      });
+    } else {
+      setAlert({
+        open: true,
+        message: "composição Adicionada!",
+        severity: "success",
+        variant: "filled",
+      });
+    }
+  };
 
   // del & alert
   const handleConfirmDelete = async () => {
@@ -84,7 +106,10 @@ export default function CompFullTable() {
             <TableRow>
               <StyledTableCellComp align="center">
                 <Tooltip title="Adicionar Composição">
-                  <IconButton color="primary">
+                  <IconButton
+                    color="primary"
+                    onClick={() => setOpenAddDialog(true)}
+                  >
                     <SaveItemIcon />
                   </IconButton>
                 </Tooltip>
@@ -151,6 +176,13 @@ export default function CompFullTable() {
         title="Deseja excluir essa Composição?"
         confirmLabel="Exclude"
         confirmColor="error"
+      />
+
+      {/* janela de Adicionar partida */}
+      <AddCompDialog
+        open={openAddDialog}
+        onClose={() => setOpenAddDialog(false)}
+        onSave={handleAddComp}
       />
 
       {/* janela Alert*/}
