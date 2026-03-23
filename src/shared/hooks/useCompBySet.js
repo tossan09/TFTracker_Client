@@ -12,5 +12,22 @@ export function useCompBySet(selectedSetNumber) {
     }
   }, [selectedSetNumber]);
 
-  return { comps };
+  // remover comp
+  const deleteComp = async (id) => {
+    try {
+      const res = await fetch(`https://localhost:7032/comps/${id}`, {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        setComps((prev) => prev.filter((c) => c.id !== id));
+        return true;
+      }
+      return false;
+    } catch (err) {
+      console.error(err);
+      return false;
+    }
+  };
+
+  return { comps, deleteComp };
 }
