@@ -1,0 +1,179 @@
+import { useState } from "react";
+import {
+  Select,
+  MenuItem,
+  DialogContent,
+  Dialog,
+  DialogTitle,
+  DialogActions,
+  Button,
+} from "@mui/material";
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableContainer from "@mui/material/TableContainer";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
+import Paper from "@mui/material/Paper";
+import {
+  GoldIconHead,
+  GoldIconRow,
+  HpIconHead,
+  XpIconHead,
+  XpIconRow,
+  BoolTrueIcon,
+  PlacementIcon,
+  BoolFalseIcon,
+  CommentIcon,
+  CompIcon,
+} from "./tablesComponents/styledIcons";
+import { HpIconRow } from "./tablesComponents/HpIconRow";
+import { PlacementIconRow } from "./tablesComponents/PlacementIconRow";
+import {
+  StyledTableCell,
+  StyledTableRow,
+  StyledTableCellComp,
+  StyledTableRowComp,
+} from "./tablesComponents/styledTables";
+import { useMatches } from "../hooks/useMatches";
+import { usePatches } from "../hooks/usePatches";
+import { Link } from "react-router-dom";
+
+export default function MatchPerCompTable() {
+  const { patches, patchNumber, setPatchNumber } = usePatches();
+  const { matches } = useMatches(patchNumber);
+  const [openComment, setOpenComment] = useState(null);
+
+  return (
+    <>
+      {/* cabecalho da tabela */}
+      <TableContainer
+        component={Paper}
+        sx={{ maxHeight: "100vh", maxWidth: "100vw", overflow: "auto" }}
+      >
+        <Table
+          size="small"
+          sx={{ minWidth: 900 }}
+          aria-label="matches full table"
+        >
+          <TableHead>
+            <TableRow>
+              <StyledTableCellComp align="center">
+                <Select
+                  value={patchNumber}
+                  onChange={(e) => setPatchNumber(e.target.value)}
+                  size="small"
+                  displayEmpty
+                  renderValue={() => "Patch"}
+                  sx={{
+                    color: "black",
+                    bgcolor: "white",
+                  }}
+                >
+                  {patches.map((p) => (
+                    <MenuItem key={p.id} value={p.patch_number}>
+                      {p.patch_number}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </StyledTableCellComp>
+              <StyledTableCellComp>
+                <Link
+                  to="/Comps"
+                  style={{ textDecoration: "none", color: "inherit" }}
+                >
+                  Comp <CompIcon />
+                </Link>
+              </StyledTableCellComp>
+
+              <StyledTableCellComp>
+                Plc
+                <PlacementIcon />
+              </StyledTableCellComp>
+              <StyledTableCellComp>
+                Lvl
+                <XpIconHead />{" "}
+              </StyledTableCellComp>
+              <StyledTableCellComp>
+                G3-2
+                <GoldIconHead />
+              </StyledTableCellComp>
+              <StyledTableCellComp>
+                G4-1
+                <GoldIconHead />
+              </StyledTableCellComp>
+              <StyledTableCellComp>
+                HP3-2
+                <HpIconHead />
+              </StyledTableCellComp>
+
+              <StyledTableCellComp>Fcd</StyledTableCellComp>
+              <StyledTableCellComp>Ctd</StyledTableCellComp>
+              <StyledTableCellComp>
+                Comment
+                <CommentIcon />
+              </StyledTableCellComp>
+            </TableRow>
+          </TableHead>
+          {/* linhas da tabela */}
+          <TableBody>
+            {matches.map((m) => (
+              <StyledTableRow key={m.id}>
+                <StyledTableCellComp>{m.patchnumber}</StyledTableCellComp>
+                <StyledTableCellComp>{m.compname}</StyledTableCellComp>
+                <StyledTableCellComp>
+                  <PlacementIconRow value={m.placement} />
+                </StyledTableCellComp>
+                <StyledTableCellComp>
+                  {m.finallevel} <XpIconRow />{" "}
+                </StyledTableCellComp>
+                <StyledTableCellComp>
+                  {m.goldstage32} <GoldIconRow />
+                </StyledTableCellComp>
+                <StyledTableCellComp>
+                  {m.goldstage41} <GoldIconRow />
+                </StyledTableCellComp>
+                <StyledTableCellComp>
+                  {m.hpstage32} <HpIconRow value={m.hpstage32} />
+                </StyledTableCellComp>
+                <StyledTableCellComp>
+                  {m.forced ? <BoolTrueIcon /> : <BoolFalseIcon />}
+                </StyledTableCellComp>
+                <StyledTableCellComp>
+                  {m.contested ? <BoolTrueIcon /> : <BoolFalseIcon />}
+                </StyledTableCellComp>
+                <StyledTableCellComp>
+                  {m.comment && m.comment.length > 30 ? (
+                    <>
+                      {m.comment.slice(0, 20)}...
+                      <Button
+                        size="small"
+                        onClick={() => setOpenComment(m.comment)}
+                      >
+                        Ver mais
+                      </Button>
+                    </>
+                  ) : (
+                    m.comment
+                  )}
+                </StyledTableCellComp>
+              </StyledTableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
+
+      {/* janela de comentario */}
+      <Dialog open={!!openComment} onClose={() => setOpenComment(null)}>
+        <DialogTitle>Full Comment</DialogTitle>
+        <DialogContent>
+          <p style={{ whiteSpace: "pre-wrap", wordBreak: "break-word" }}>
+            {openComment}
+          </p>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setOpenComment(null)}>Close</Button>
+        </DialogActions>
+      </Dialog>
+    </>
+  );
+}

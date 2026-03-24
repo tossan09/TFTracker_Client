@@ -24,7 +24,7 @@ export default function CompFullTable() {
     <>
       <TableContainer
         component={Paper}
-        sx={{ maxHeight: 400, maxWidth: 350, overflow: "auto" }}
+        sx={{ maxHeight: 400, maxWidth: 300, overflow: "auto" }}
       >
         <Table
           size="small"
