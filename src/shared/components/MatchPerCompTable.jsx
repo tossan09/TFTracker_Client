@@ -43,7 +43,7 @@ export default function MatchPerCompTable({ selectedCompName, selectedSetId }) {
   const matches = useMatchesByComp(selectedCompName, patchNumber) || [];
   const [openComment, setOpenComment] = useState(null);
 
-  // if (!selectedCompId) {
+  // if (!selectedCompName) {
   //   return <p>Selecione um comp na tabela ao lado.</p>;
   // }
 
@@ -110,7 +110,7 @@ export default function MatchPerCompTable({ selectedCompName, selectedSetId }) {
           </TableHead>
 
           <TableBody>
-            {Array.isArray(matches) &&
+            {Array.isArray(matches) && matches.length > 0 ? (
               matches.map((m) => (
                 <StyledTableRowComp key={m.id}>
                   <StyledTableCellComp>{m.patchnumber}</StyledTableCellComp>
@@ -152,7 +152,14 @@ export default function MatchPerCompTable({ selectedCompName, selectedSetId }) {
                     )}
                   </StyledTableCellComp>
                 </StyledTableRowComp>
-              ))}
+              ))
+            ) : (
+              <StyledTableRowComp>
+                <StyledTableCellComp colSpan={10} align="center" sx={{height: 200}}>
+                  No matches available for this comp
+                </StyledTableCellComp>
+              </StyledTableRowComp>
+            )}
           </TableBody>
         </Table>
       </TableContainer>
