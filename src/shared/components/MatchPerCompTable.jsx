@@ -29,23 +29,24 @@ import {
 import { HpIconRow } from "./tablesComponents/HpIconRow";
 import { PlacementIconRow } from "./tablesComponents/PlacementIconRow";
 import {
-  StyledTableCell,
-  StyledTableRow,
-  StyledTableCellComp,
   StyledTableRowComp,
+  StyledTableCellComp,
 } from "./tablesComponents/styledTables";
-import { useMatches } from "../hooks/useMatches";
 import { usePatches } from "../hooks/usePatches";
+import { useMatchesByComp } from "../hooks/useMatchesByComp";
 import { Link } from "react-router-dom";
 
-export default function MatchPerCompTable() {
+export default function MatchPerCompTable({ selectedCompName }) {
   const { patches, patchNumber, setPatchNumber } = usePatches();
-  const { matches } = useMatches(patchNumber);
+  const matches = useMatchesByComp(selectedCompName, patchNumber) || [];
   const [openComment, setOpenComment] = useState(null);
+
+  // if (!selectedCompId) {
+  //   return <p>Selecione um comp na tabela ao lado.</p>;
+  // }
 
   return (
     <>
-      {/* cabecalho da tabela */}
       <TableContainer
         component={Paper}
         sx={{ maxHeight: "100vh", maxWidth: "100vw", overflow: "auto" }}
@@ -64,11 +65,9 @@ export default function MatchPerCompTable() {
                   size="small"
                   displayEmpty
                   renderValue={() => "Patch"}
-                  sx={{
-                    color: "black",
-                    bgcolor: "white",
-                  }}
+                  sx={{ color: "black", bgcolor: "white" }}
                 >
+                  <MenuItem value="all">All</MenuItem>
                   {patches.map((p) => (
                     <MenuItem key={p.id} value={p.patch_number}>
                       {p.patch_number}
@@ -84,85 +83,77 @@ export default function MatchPerCompTable() {
                   Comp <CompIcon />
                 </Link>
               </StyledTableCellComp>
-
               <StyledTableCellComp>
-                Plc
-                <PlacementIcon />
+                Plc <PlacementIcon />
               </StyledTableCellComp>
               <StyledTableCellComp>
-                Lvl
-                <XpIconHead />{" "}
+                Lvl <XpIconHead />
               </StyledTableCellComp>
               <StyledTableCellComp>
-                G3-2
-                <GoldIconHead />
+                G3-2 <GoldIconHead />
               </StyledTableCellComp>
               <StyledTableCellComp>
-                G4-1
-                <GoldIconHead />
+                G4-1 <GoldIconHead />
               </StyledTableCellComp>
               <StyledTableCellComp>
-                HP3-2
-                <HpIconHead />
+                HP3-2 <HpIconHead />
               </StyledTableCellComp>
-
               <StyledTableCellComp>Fcd</StyledTableCellComp>
               <StyledTableCellComp>Ctd</StyledTableCellComp>
               <StyledTableCellComp>
-                Comment
-                <CommentIcon />
+                Comment <CommentIcon />
               </StyledTableCellComp>
             </TableRow>
           </TableHead>
-          {/* linhas da tabela */}
+
           <TableBody>
-            {matches.map((m) => (
-              <StyledTableRow key={m.id}>
-                <StyledTableCellComp>{m.patchnumber}</StyledTableCellComp>
-                <StyledTableCellComp>{m.compname}</StyledTableCellComp>
-                <StyledTableCellComp>
-                  <PlacementIconRow value={m.placement} />
-                </StyledTableCellComp>
-                <StyledTableCellComp>
-                  {m.finallevel} <XpIconRow />{" "}
-                </StyledTableCellComp>
-                <StyledTableCellComp>
-                  {m.goldstage32} <GoldIconRow />
-                </StyledTableCellComp>
-                <StyledTableCellComp>
-                  {m.goldstage41} <GoldIconRow />
-                </StyledTableCellComp>
-                <StyledTableCellComp>
-                  {m.hpstage32} <HpIconRow value={m.hpstage32} />
-                </StyledTableCellComp>
-                <StyledTableCellComp>
-                  {m.forced ? <BoolTrueIcon /> : <BoolFalseIcon />}
-                </StyledTableCellComp>
-                <StyledTableCellComp>
-                  {m.contested ? <BoolTrueIcon /> : <BoolFalseIcon />}
-                </StyledTableCellComp>
-                <StyledTableCellComp>
-                  {m.comment && m.comment.length > 30 ? (
-                    <>
-                      {m.comment.slice(0, 20)}...
-                      <Button
-                        size="small"
-                        onClick={() => setOpenComment(m.comment)}
-                      >
-                        Ver mais
-                      </Button>
-                    </>
-                  ) : (
-                    m.comment
-                  )}
-                </StyledTableCellComp>
-              </StyledTableRow>
-            ))}
+            {Array.isArray(matches) &&
+              matches.map((m) => (
+                <StyledTableRowComp key={m.id}>
+                  <StyledTableCellComp>{m.patchnumber}</StyledTableCellComp>
+                  <StyledTableCellComp>{m.compname}</StyledTableCellComp>
+                  <StyledTableCellComp>
+                    <PlacementIconRow value={m.placement} />
+                  </StyledTableCellComp>
+                  <StyledTableCellComp>
+                    {m.finallevel} <XpIconRow />
+                  </StyledTableCellComp>
+                  <StyledTableCellComp>
+                    {m.goldstage32} <GoldIconRow />
+                  </StyledTableCellComp>
+                  <StyledTableCellComp>
+                    {m.goldstage41} <GoldIconRow />
+                  </StyledTableCellComp>
+                  <StyledTableCellComp>
+                    {m.hpstage32} <HpIconRow value={m.hpstage32} />
+                  </StyledTableCellComp>
+                  <StyledTableCellComp>
+                    {m.forced ? <BoolTrueIcon /> : <BoolFalseIcon />}
+                  </StyledTableCellComp>
+                  <StyledTableCellComp>
+                    {m.contested ? <BoolTrueIcon /> : <BoolFalseIcon />}
+                  </StyledTableCellComp>
+                  <StyledTableCellComp>
+                    {m.comment && m.comment.length > 30 ? (
+                      <>
+                        {m.comment.slice(0, 20)}...
+                        <Button
+                          size="small"
+                          onClick={() => setOpenComment(m.comment)}
+                        >
+                          Ver mais
+                        </Button>
+                      </>
+                    ) : (
+                      m.comment
+                    )}
+                  </StyledTableCellComp>
+                </StyledTableRowComp>
+              ))}
           </TableBody>
         </Table>
       </TableContainer>
 
-      {/* janela de comentario */}
       <Dialog open={!!openComment} onClose={() => setOpenComment(null)}>
         <DialogTitle>Full Comment</DialogTitle>
         <DialogContent>
