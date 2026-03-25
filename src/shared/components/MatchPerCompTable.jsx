@@ -32,12 +32,14 @@ import {
   StyledTableRowComp,
   StyledTableCellComp,
 } from "./tablesComponents/styledTables";
-import { usePatches } from "../hooks/usePatches";
+// import { usePatches } from "../hooks/usePatches";
 import { useMatchesByComp } from "../hooks/useMatchesByComp";
+import { usePatchesBySet } from "../hooks/usePatchesBySet";
 import { Link } from "react-router-dom";
 
-export default function MatchPerCompTable({ selectedCompName }) {
-  const { patches, patchNumber, setPatchNumber } = usePatches();
+export default function MatchPerCompTable({ selectedCompName, selectedSetId }) {
+  const { patches, patchNumber, setPatchNumber } =
+    usePatchesBySet(selectedSetId);
   const matches = useMatchesByComp(selectedCompName, patchNumber) || [];
   const [openComment, setOpenComment] = useState(null);
 
@@ -68,11 +70,12 @@ export default function MatchPerCompTable({ selectedCompName }) {
                   sx={{ color: "black", bgcolor: "white" }}
                 >
                   <MenuItem value="all">All</MenuItem>
-                  {patches.map((p) => (
-                    <MenuItem key={p.id} value={p.patch_number}>
-                      {p.patch_number}
-                    </MenuItem>
-                  ))}
+                  {Array.isArray(patches) &&
+                    patches.map((p) => (
+                      <MenuItem key={p.id} value={p.patch_number}>
+                        {p.patch_number}
+                      </MenuItem>
+                    ))}
                 </Select>
               </StyledTableCellComp>
               <StyledTableCellComp>

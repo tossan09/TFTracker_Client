@@ -16,7 +16,7 @@ import {
 } from "../components/tablesComponents/styledTables";
 import { CompsIcon } from "./tablesComponents/styledIcons";
 
-export default function CompFullTable( { setSelectedCompName } ) {
+export default function CompMinTable({ onSelectComp }) {
   const { sets, setId, setSetId } = useSets();
   const { comps } = useCompBySet(setId);
 
@@ -63,7 +63,7 @@ export default function CompFullTable( { setSelectedCompName } ) {
               <StyledTableRowComp key={c.id}>
                 <StyledTableCellComp>{c.setNumber}</StyledTableCellComp>
                 <StyledTableCellComp
-                  onClick={() => setSelectedCompName(c.name)}
+                  onClick={() => onSelectComp({ name: c.name, setId: c.setId })}
                   sx={{ cursor: "pointer" }}
                 >
                   {c.name}
