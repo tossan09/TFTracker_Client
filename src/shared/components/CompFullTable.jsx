@@ -99,7 +99,7 @@ export default function CompFullTable() {
     <>
       <TableContainer
         component={Paper}
-        sx={{ maxHeight: 450, overflow: "auto" }}
+        sx={{  overflow: "auto" }}
       >
         <Table stickyHeader sx={{ minWidth: 600 }} aria-label="comps table">
           <TableHead>

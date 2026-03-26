@@ -32,7 +32,6 @@ import {
   StyledTableRowComp,
   StyledTableCellComp,
 } from "./tablesComponents/styledTables";
-// import { usePatches } from "../hooks/usePatches";
 import { useMatchesByComp } from "../hooks/useMatchesByComp";
 import { usePatchesBySet } from "../hooks/usePatchesBySet";
 import { Link } from "react-router-dom";
