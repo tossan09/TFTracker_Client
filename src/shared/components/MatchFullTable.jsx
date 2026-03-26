@@ -110,7 +110,7 @@ export default function MatchFullTable() {
         component={Paper}
         sx={{ maxHeight: 450, overflow: "auto" }}
       >
-        <Table sx={{ minWidth: 900 }} aria-label="matches full table">
+        <Table  aria-label="matches full table" >
           <TableHead>
             <TableRow>
               <StyledTableCell align="center">
@@ -143,7 +143,7 @@ export default function MatchFullTable() {
                   ))}
                 </Select>
               </StyledTableCell>
-              <StyledTableCell>
+              <StyledTableCell >
                 <Link
                   to="/Comps"
                   style={{ textDecoration: "none", color: "inherit" }}

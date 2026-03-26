@@ -36,7 +36,7 @@ export default function SetTable() {
         >
           <TableHead>
             <TableRow>
-              <StyledTableCellComp align="center">
+              <StyledTableCellComp align="center" sx={{ width: 60 }}>
                 <Tooltip title="Adicionar Set">
                   <IconButton
                     color="primary"

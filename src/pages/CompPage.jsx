@@ -1,4 +1,4 @@
-import { Box } from "@mui/material";
+import { Box, Grid } from "@mui/material";
 import CompMinTable from "../shared/components/CompMinTable";
 import MatchPerCompTable from "../shared/components/MatchPerCompTable";
 import { useState } from "react";
@@ -14,13 +14,13 @@ export default function CompPage() {
 
   return (
     <>
-      <Box sx={{ display: "flex", gap: 1 }}>
+      <Grid container spacing={2}>
         <CompMinTable onSelectComp={handleSelectComp} />
         <MatchPerCompTable
           selectedCompName={selectedCompName}
           selectedSetId={selectedSetId}
         />
-      </Box>
+      </Grid>
     </>
   );
 }

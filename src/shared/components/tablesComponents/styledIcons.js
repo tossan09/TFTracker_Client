@@ -19,6 +19,7 @@ import FirstPageIcon from "@mui/icons-material/FirstPage";
 import LastPageIcon from "@mui/icons-material/LastPage";
 import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
 import TocIcon from "@mui/icons-material/Toc";
+import CodeIcon from "@mui/icons-material/Code";
 
 export const XpIconHead = styled(DoubleArrowIcon)(() => ({
   verticalAlign: "middle",
@@ -65,6 +66,7 @@ export const FullMatchIcon = LastPageIcon;
 export const CompsIcon = ClearAllTwoToneIcon;
 export const PatchSetIcon = TocIcon;
 export const TournamentIcon = EmojiEventsIcon;
+export const OpenSidebarIcon = CodeIcon;
 
 // tableComp Icons
 export const AddTraitIcon = AddIcon;

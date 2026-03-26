@@ -104,7 +104,7 @@ export default function CompFullTable() {
         <Table stickyHeader sx={{ minWidth: 600 }} aria-label="comps table">
           <TableHead>
             <TableRow>
-              <StyledTableCellComp align="center">
+              <StyledTableCellComp align="center" sx={{ width: 60 }}>
                 <Tooltip title="Adicionar Composição">
                   <IconButton
                     color="primary"

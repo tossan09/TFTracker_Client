@@ -46,7 +46,7 @@ export default function MatchPerCompTable({ selectedCompName, selectedSetId }) {
     <>
       <TableContainer
         component={Paper}
-        sx={{ maxHeight: "100vh", maxWidth: "100vw", overflow: "auto" }}
+        sx={{  overflow: "auto" }}
       >
         <Table
           size="small"

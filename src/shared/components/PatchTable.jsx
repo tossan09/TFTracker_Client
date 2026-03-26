@@ -37,7 +37,7 @@ export default function PatchTable() {
         >
           <TableHead>
             <TableRow>
-              <StyledTableCellComp align="center">
+              <StyledTableCellComp align="center" sx={{ width: 60 }}>
                 <Tooltip title="Adicionar Patch">
                   <IconButton
                     color="primary"

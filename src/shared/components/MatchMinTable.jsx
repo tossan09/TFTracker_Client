@@ -28,7 +28,7 @@ export default function MatchMinTable() {
       <Table stickyHeader sx={{ minWidth: 600 }} aria-label="matches min table">
         <TableHead>
           <TableRow>
-            <StyledTableCell align="center">
+            <StyledTableCell align="center" sx={{ width: 60 }}>
               <Select
                 value={patchNumber}
                 onChange={(e) => setPatchNumber(e.target.value)}

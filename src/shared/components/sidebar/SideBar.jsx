@@ -11,6 +11,7 @@ import {
   ListItemText,
   ListItemIcon,
   Collapse,
+  IconButton,
 } from "@mui/material";
 import { ExpandLess, ExpandMore } from "@mui/icons-material";
 import { Link } from "react-router-dom";
@@ -21,10 +22,14 @@ import {
   FullMatchIcon,
   PatchSetIcon,
   TournamentIcon,
+  OpenSidebarIcon
 } from "../tablesComponents/styledIcons.js";
 
 export default function Sidebar({ children }) {
   const theme = useTheme();
+
+  const [sidebarOpen, setSidebarOpen] = React.useState(true);
+  const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
 
   const [open, setOpen] = React.useState(true);
   const handleClick = () => {
@@ -35,11 +40,14 @@ export default function Sidebar({ children }) {
     <>
       <Drawer open={true} variant="persistent">
         <Box
-          width={theme.spacing(24)}
+          width={sidebarOpen ? theme.spacing(24) : theme.spacing(8)}
           height="100%"
           display="flex"
           flexDirection="column"
         >
+          <IconButton onClick={toggleSidebar} sx={{ alignSelf: "flex-start" }}>
+            <OpenSidebarIcon />
+          </IconButton>
           <Box
             width="100%"
             height={theme.spacing(20)}
@@ -47,10 +55,12 @@ export default function Sidebar({ children }) {
             alignItems="center"
             justifyContent="center"
           >
-            <Avatar
-              sx={{ height: theme.spacing(12), width: theme.spacing(12) }}
-              src="public/zoe.webp"
-            />
+            {sidebarOpen && (
+              <Avatar
+                sx={{ height: theme.spacing(12), width: theme.spacing(12) }}
+                src="public/zoe.webp"
+              />
+            )}
           </Box>
           <Box
             width="100%"
@@ -58,19 +68,21 @@ export default function Sidebar({ children }) {
             alignItems="center"
             justifyContent="center"
           >
-            <Typography
-              component={Link}
-              to="/"
-              variant="h2"
-              sx={{
-                fontSize: 25,
-                marginBottom: 1,
-                textDecoration: "none",
-                color: "inherit",
-              }}
-            >
-              Tossan#BR1
-            </Typography>
+            {sidebarOpen && (
+              <Typography
+                component={Link}
+                to="/"
+                variant="h2"
+                sx={{
+                  fontSize: 25,
+                  marginBottom: 1,
+                  textDecoration: "none",
+                  color: "inherit",
+                }}
+              >
+                Tossan#BR1
+              </Typography>
+            )}
           </Box>
 
           <Divider />
@@ -81,15 +93,15 @@ export default function Sidebar({ children }) {
                 <ListItemIcon>
                   <HomeIcon />
                 </ListItemIcon>
-                <ListItemText primary="Home" />
+                {sidebarOpen && <ListItemText primary="Home" />}
               </ListItemButton>
 
               <ListItemButton onClick={handleClick}>
                 <ListItemIcon>
                   <MatchIcon />
                 </ListItemIcon>
-                <ListItemText primary="Match" />
-                {open ? <ExpandLess /> : <ExpandMore />}
+                {sidebarOpen && <ListItemText primary="Match" />}
+                {sidebarOpen && (open ? <ExpandLess /> : <ExpandMore />)}
               </ListItemButton>
               <Collapse in={open} timeout="auto" unmountOnExit>
                 <List component="div" disablePadding>
@@ -101,7 +113,7 @@ export default function Sidebar({ children }) {
                     <ListItemIcon>
                       <FullMatchIcon />
                     </ListItemIcon>
-                    <ListItemText primary="Full Match" />
+                    {sidebarOpen && <ListItemText primary="Full Match" />}
                   </ListItemButton>
                 </List>
               </Collapse>
@@ -111,27 +123,30 @@ export default function Sidebar({ children }) {
               <ListItemIcon>
                 <CompsIcon />
               </ListItemIcon>
-              <ListItemText primary="Comps" />
+              {sidebarOpen && <ListItemText primary="Comps" />}
             </ListItemButton>
 
             <ListItemButton component={Link} to="/patch">
               <ListItemIcon>
                 <PatchSetIcon />
               </ListItemIcon>
-              <ListItemText primary="Patch Set" />
+              {sidebarOpen && <ListItemText primary="Patch Set" />}
             </ListItemButton>
 
             <ListItemButton component={Link} to="/tournament">
               <ListItemIcon>
                 <TournamentIcon />
               </ListItemIcon>
-              <ListItemText primary="Tournament" />
+              {sidebarOpen && <ListItemText primary="Tournament" />}
             </ListItemButton>
           </Box>
         </Box>
       </Drawer>
 
-      <Box height="100vh" marginLeft={theme.spacing(25)}>
+      <Box
+        height="100vh"
+        marginLeft={sidebarOpen ? theme.spacing(25) : theme.spacing(9)}
+      >
         {children}
       </Box>
     </>
