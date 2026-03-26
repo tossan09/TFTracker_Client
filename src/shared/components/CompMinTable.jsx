@@ -64,7 +64,7 @@ export default function CompMinTable({ onSelectComp }) {
                 <StyledTableCellComp>{c.setNumber}</StyledTableCellComp>
                 <StyledTableCellComp
                   onClick={() => onSelectComp({ name: c.name, setId: c.setId })}
-                  sx={{ cursor: "pointer" }}
+                  sx={{ cursor: "pointer", '&:hover': {backgroundColor: "gray"} }}
                 >
                   {c.name}
                 </StyledTableCellComp>

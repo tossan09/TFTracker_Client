@@ -43,10 +43,6 @@ export default function MatchPerCompTable({ selectedCompName, selectedSetId }) {
   const matches = useMatchesByComp(selectedCompName, patchNumber) || [];
   const [openComment, setOpenComment] = useState(null);
 
-  // if (!selectedCompName) {
-  //   return <p>Selecione um comp na tabela ao lado.</p>;
-  // }
-
   return (
     <>
       <TableContainer
@@ -155,7 +151,11 @@ export default function MatchPerCompTable({ selectedCompName, selectedSetId }) {
               ))
             ) : (
               <StyledTableRowComp>
-                <StyledTableCellComp colSpan={10} align="center" sx={{height: 200}}>
+                <StyledTableCellComp
+                  colSpan={10}
+                  align="center"
+                  sx={{ height: 200 }}
+                >
                   No matches available for this comp
                 </StyledTableCellComp>
               </StyledTableRowComp>
