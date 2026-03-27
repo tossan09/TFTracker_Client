@@ -10,11 +10,32 @@ export function usePatches() {
       .then((data) => {
         setPatches(data);
         if (data.length > 0) {
-          setPatchNumber(data[0].patch_number); // último patch
+          setPatchNumber(data[0].patch_number);
         }
       })
       .catch((err) => console.error("Erro ao buscar patches:", err));
   }, []);
 
-  return { patches, patchNumber, setPatchNumber };
+  const addPatch = async (newPatch) => {
+    try {
+      const response = await fetch("https://localhost:7032/api/patches", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newPatch),
+      });
+
+      if (!response.ok) {
+        throw new Error("Erro ao adicionar patch");
+      }
+
+      const created = await response.json();
+      setPatches((prev) => [...prev, created]);
+      return true;
+    } catch (err) {
+      console.error(err);
+      return false;
+    }
+  };
+
+  return { patches, patchNumber, setPatchNumber, addPatch };
 }

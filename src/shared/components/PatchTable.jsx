@@ -1,4 +1,4 @@
-import { useSets } from "../hooks/useSets";
+import { useState } from "react";
 import { usePatches } from "../hooks/usePatches";
 import {
   Table,
@@ -9,6 +9,8 @@ import {
   Paper,
   Tooltip,
   IconButton,
+  Snackbar,
+  Alert,
 } from "@mui/material";
 import {
   StyledTableCellComp,
@@ -19,16 +21,41 @@ import {
   RemoveMatchIcon,
   SaveItemIcon,
 } from "./tablesComponents/styledIcons";
+import AddPatchDialog from "./addPatchSet/AddPatchDialog";
 
 export default function PatchTable() {
-  const { patches } = usePatches();
+  const { patches, addPatch } = usePatches();
+  const [openAddDialog, setOpenAddDialog] = useState(false);
+  const [alert, setAlert] = useState({
+    open: false,
+    message: "",
+    severity: "",
+    variant: "",
+  });
+
+  const handleAddPatch = async (FormData) => {
+    const a = await addPatch(FormData);
+    if (a === false) {
+      setOpenAddDialog(true);
+      setAlert({
+        open: true,
+        message: "Campos obrigatórios não preenchidos!",
+        severity: "error",
+        variant: "filled",
+      });
+    } else {
+      setAlert({
+        open: true,
+        message: "Patch Adicionado!",
+        severity: "success",
+        variant: "filled",
+      });
+    }
+  };
 
   return (
     <>
-      <TableContainer
-        component={Paper}
-        sx={{  overflow: "auto" }}
-      >
+      <TableContainer component={Paper} sx={{ overflow: "auto" }}>
         <Table
           size="small"
           stickyHeader
@@ -41,14 +68,13 @@ export default function PatchTable() {
                 <Tooltip title="Adicionar Patch">
                   <IconButton
                     color="primary"
-                    // onClick
+                    onClick={() => setOpenAddDialog(true)}
                   >
                     <SaveItemIcon />
                   </IconButton>
                 </Tooltip>
               </StyledTableCellComp>
 
-              {/* Coluna Set */}
               <StyledTableCellComp>
                 Patch <CompsIcon />
               </StyledTableCellComp>
@@ -62,16 +88,7 @@ export default function PatchTable() {
           <TableBody>
             {patches.map((p) => (
               <StyledTableRowComp key={p.id}>
-                <StyledTableCellComp align="center">
-                  <Tooltip title="Excluir Patch">
-                    <IconButton
-                      color="error"
-                      onClick={() => handleOpenDialog(p.id)}
-                    >
-                      <RemoveMatchIcon />
-                    </IconButton>
-                  </Tooltip>
-                </StyledTableCellComp>
+                <StyledTableCellComp></StyledTableCellComp>
                 <StyledTableCellComp>{p.patch_number}</StyledTableCellComp>
                 <StyledTableCellComp>{p.set_id}</StyledTableCellComp>
               </StyledTableRowComp>
@@ -79,6 +96,30 @@ export default function PatchTable() {
           </TableBody>
         </Table>
       </TableContainer>
+
+      <AddPatchDialog
+        open={openAddDialog}
+        onClose={() => setOpenAddDialog(false)}
+        onSave={handleAddPatch}
+      />
+
+      {/* janela Alert*/}
+      <Snackbar
+        open={alert.open}
+        autoHideDuration={5000}
+        onClose={() => setAlert({ ...alert, open: false })}
+        anchorOrigin={{ vertical: "top", horizontal: "center" }}
+      >
+        <Alert
+          onClose={() => setAlert({ ...alert, open: false })}
+          message={alert.message}
+          severity={alert.severity}
+          variant={alert.variant}
+          sx={{ width: "100%" }}
+        >
+          {alert.message}
+        </Alert>
+      </Snackbar>
     </>
   );
 }
