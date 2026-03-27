@@ -18,7 +18,6 @@ import {
 } from "../components/tablesComponents/styledTables";
 import {
   CompsIcon,
-  RemoveMatchIcon,
   SaveItemIcon,
 } from "./tablesComponents/styledIcons";
 import AddPatchDialog from "./addPatchSet/AddPatchDialog";

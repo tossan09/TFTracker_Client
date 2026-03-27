@@ -16,5 +16,26 @@ export function useSets() {
       .catch((err) => console.error("Erro ao buscar sets:", err));
   }, []);
 
-  return { sets, setId, setSetId };
+  const addSet = async (newSet) => {
+    try {
+      const response = await fetch("https://localhost:7032/api/set", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newSet),
+      });
+
+      if (!response.ok) {
+        throw new Error("Erro ao adicionar set");
+      }
+
+      const created = await response.json();
+      setSets((prev) => [...prev, created]);
+      return true;
+    } catch (err) {
+      console.error(err);
+      return false;
+    }
+  };
+
+  return { sets, setId, setSetId, addSet };
 }
