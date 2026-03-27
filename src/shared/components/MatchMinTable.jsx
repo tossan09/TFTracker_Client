@@ -19,9 +19,14 @@ import { useMatches } from "../hooks/useMatches";
 import { usePatches } from "../hooks/usePatches";
 import { Link } from "react-router-dom";
 
-export default function MatchMinTable() {
+export default function MatchMinTable({ onPatchChange }) {
   const { patches, patchNumber, setPatchNumber } = usePatches();
   const { matches } = useMatches(patchNumber);
+
+  const handlePatchChange = (e) => {
+    setPatchNumber(e.target.value);
+    onPatchChange(e.target.value);
+  };
 
   return (
     <TableContainer component={Paper} sx={{ maxHeight: 400, overflow: "auto" }}>
@@ -31,7 +36,7 @@ export default function MatchMinTable() {
             <StyledTableCell align="center" sx={{ width: 60 }}>
               <Select
                 value={patchNumber}
-                onChange={(e) => setPatchNumber(e.target.value)}
+                onChange={handlePatchChange}
                 size="small"
                 displayEmpty
                 renderValue={() => "Patch"}
