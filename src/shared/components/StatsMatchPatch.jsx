@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Box, Typography, CircularProgress } from "@mui/material";
+import { useStats } from "../hooks/useStats";
 
 const StatRow = ({ label, value }) => (
   <Box display="flex" justifyContent="space-between" p="6px 10px">
@@ -11,16 +12,7 @@ const StatRow = ({ label, value }) => (
 );
 
 export default function StatsMatchPatch({ selectedPatch }) {
-  const [stats, setStats] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetch("https://localhost:7032/api/stats/patch")
-      .then((res) => res.json())
-      .then(setStats)
-      .catch((err) => console.error("Erro ao buscar stats:", err))
-      .finally(() => setLoading(false));
-  }, []);
+  const { stats , loading } = useStats([])
 
   if (loading) return <CircularProgress />;
   if (!stats.length || !selectedPatch) return null;
@@ -34,7 +26,7 @@ export default function StatsMatchPatch({ selectedPatch }) {
       border="1px solid #ccc"
       borderRadius={2}
       boxShadow={2}
-      width={320}
+      width="100%"
       p={2}
     >
       <Typography variant="h6">Patch {patch.patchNumber}</Typography>
