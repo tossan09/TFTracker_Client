@@ -2,6 +2,7 @@ import { Box, Grid } from "@mui/material";
 import CompMinTable from "../shared/components/CompMinTable";
 import MatchPerCompTable from "../shared/components/MatchPerCompTable";
 import { useState } from "react";
+import StatsCompPatch from "../shared/components/StatsCompPatch";
 
 export default function CompPage() {
   const [selectedCompName, setSelectedCompName] = useState(null);
@@ -15,11 +16,18 @@ export default function CompPage() {
   return (
     <>
       <Grid container spacing={2}>
-        <CompMinTable onSelectComp={handleSelectComp} />
-        <MatchPerCompTable
-          selectedCompName={selectedCompName}
-          selectedSetId={selectedSetId}
-        />
+        <Grid size={6}>
+          <CompMinTable onSelectComp={handleSelectComp} />
+        </Grid>
+        <Grid size={6}>
+          <StatsCompPatch selectedComp={selectedCompName} />
+        </Grid>
+        <Grid size={12}>
+          <MatchPerCompTable
+            selectedCompName={selectedCompName}
+            selectedSetId={selectedSetId}
+          />
+        </Grid>
       </Grid>
     </>
   );

@@ -14,10 +14,14 @@ export default function InitialPage() {
 
   return (
     <Grid container spacing={2}>
-      <MatchMinTable
-        onPatchChange={(value) => setSelectedPatch(String(value))}
-      />
-      <StatsMatchPatch selectedPatch={selectedPatch} />
+      <Grid size={12}>
+        <MatchMinTable
+          onPatchChange={(value) => setSelectedPatch(String(value))}
+        />
+      </Grid>
+      <Grid size={6}>
+        <StatsMatchPatch selectedPatch={selectedPatch} />
+      </Grid>
     </Grid>
   );
 }

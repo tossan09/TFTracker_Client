@@ -1,0 +1,80 @@
+import { Box, Typography, CircularProgress } from "@mui/material";
+import { useStatsComp } from "../hooks/useStatsComp";
+
+const StatRow = ({ label, value }) => (
+  <Box display="flex" justifyContent="space-between" p="6px 10px">
+    <Typography variant="body2" fontWeight="bold">
+      {label}
+    </Typography>
+    <Typography variant="body2">{value}</Typography>
+  </Box>
+);
+
+export default function StatsCompPatch({ selectedComp }) {
+  const { stats, loading } = useStatsComp(selectedComp);
+
+  if (!selectedComp) {
+    return (
+      <Box
+        bgcolor="background.paper"
+        border="1px solid #ccc"
+        borderRadius={2}
+        boxShadow={2}
+        width="100%"
+        p={2}
+      >
+        <Typography variant="h6">No comp selected</Typography>
+        <Typography variant="body2">
+          Please select a composition to view its statistics.
+        </Typography>
+      </Box>
+    );
+  }
+
+  if (loading) return <CircularProgress />;
+  if (!stats.length) {
+    return (
+      <Box
+        bgcolor="background.paper"
+        border="1px solid #ccc"
+        borderRadius={2}
+        boxShadow={2}
+        width="100%"
+        p={2}
+      >
+        <Typography variant="h6">
+          No stats available for {selectedComp}
+        </Typography>
+      </Box>
+    );
+  }
+
+  return (
+    <Box
+      bgcolor="background.paper"
+      border="1px solid #ccc"
+      borderRadius={1}
+  
+      width="100%"
+      p={2}
+    >
+      <Typography variant="h6">Comp {stats[0].compName}</Typography>
+      {stats.map((patchStats) => (
+        <Box key={patchStats.patchNumber} mt={2}>
+          <Typography variant="subtitle1">
+            Patch {patchStats.patchNumber}
+          </Typography>
+          <StatRow label="AVG Placement" value={patchStats.avgPlacement} />
+          <StatRow label="Winrate (%)" value={patchStats.winratePercent} />
+          <StatRow label="Top 4 Rate (%)" value={patchStats.top4RatePercent} />
+          <StatRow label="Bot 8 Rate (%)" value={patchStats.bot8RatePercent} />
+          <StatRow
+            label="Avg Consistency"
+            value={patchStats.avgConsistency ?? "-"}
+          />
+          <StatRow label="Total Matches" value={patchStats.totalMatches} />
+        </Box>
+      ))}
+    </Box>
+  );
+}
