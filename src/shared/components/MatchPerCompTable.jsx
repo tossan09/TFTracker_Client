@@ -36,18 +36,21 @@ import { useMatchesByComp } from "../hooks/useMatchesByComp";
 import { usePatchesBySet } from "../hooks/usePatchesBySet";
 import { Link } from "react-router-dom";
 
-export default function MatchPerCompTable({ selectedCompName, selectedSetId }) {
-  const { patches, patchNumber, setPatchNumber } =
-    usePatchesBySet(selectedSetId);
+export default function MatchPerCompTable({
+  selectedCompName,
+  selectedSetId,
+  onPatchChange,
+}) {
+  const { patches, patchNumber, setPatchNumber } = usePatchesBySet(
+    selectedSetId,
+    onPatchChange,
+  );
   const matches = useMatchesByComp(selectedCompName, patchNumber) || [];
   const [openComment, setOpenComment] = useState(null);
 
   return (
     <>
-      <TableContainer
-        component={Paper}
-        sx={{  overflow: "auto" }}
-      >
+      <TableContainer component={Paper} sx={{ overflow: "auto" }}>
         <Table
           size="small"
           sx={{ minWidth: 900 }}
@@ -58,13 +61,15 @@ export default function MatchPerCompTable({ selectedCompName, selectedSetId }) {
               <StyledTableCellComp align="center">
                 <Select
                   value={patchNumber}
-                  onChange={(e) => setPatchNumber(e.target.value)}
+                  onChange={(e) => {
+                    setPatchNumber(e.target.value);
+                    onPatchChange?.(e.target.value);
+                  }}
                   size="small"
                   displayEmpty
                   renderValue={() => "Patch"}
                   sx={{ color: "black", bgcolor: "white" }}
                 >
-                  <MenuItem value="all">All</MenuItem>
                   {Array.isArray(patches) &&
                     patches.map((p) => (
                       <MenuItem key={p.id} value={p.patch_number}>

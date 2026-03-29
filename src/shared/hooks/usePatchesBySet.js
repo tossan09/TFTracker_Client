@@ -1,21 +1,28 @@
 import { useEffect, useState } from "react";
 
-export function usePatchesBySet(setId) {
+export function usePatchesBySet(setId, onInitPatch) {
   const [patches, setPatches] = useState([]);
-  const [patchNumber, setPatchNumber] = useState("all");
+  const [patchNumber, setPatchNumber] = useState("");
 
   useEffect(() => {
     if (!setId) {
       setPatches([]);
-      setPatchNumber("all");
+      setPatchNumber("");
+      onInitPatch?.("");
       return;
     }
 
     fetch(`https://localhost:7032/api/patches/set/${setId}`)
       .then((res) => res.json())
       .then((data) => {
-        setPatches(Array.isArray(data) ? data : []);
-        setPatchNumber("all");
+        const patchesList = Array.isArray(data) ? data : [];
+        setPatches(patchesList);
+
+        if (patchesList.length > 0) {
+          const firstPatch = patchesList[0].patch_number;
+          setPatchNumber(firstPatch);
+          onInitPatch?.(firstPatch);
+        }
       })
       .catch((err) => console.error("Erro ao buscar patches:", err));
   }, [setId]);

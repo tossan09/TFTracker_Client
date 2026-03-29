@@ -1,5 +1,5 @@
-import { Box, Typography, CircularProgress } from "@mui/material";
 import { useStatsComp } from "../hooks/useStatsComp";
+import { Box, Typography, CircularProgress } from "@mui/material";
 
 const StatRow = ({ label, value }) => (
   <Box display="flex" justifyContent="space-between" p="6px 10px">
@@ -10,8 +10,11 @@ const StatRow = ({ label, value }) => (
   </Box>
 );
 
-export default function StatsCompPatch({ selectedComp }) {
-  const { stats, loading } = useStatsComp(selectedComp);
+export default function StatsCompPatch({ selectedComp, selectedPatch }) {
+  const { stats, loading } = useStatsComp(
+    selectedComp && selectedPatch ? selectedComp : null,
+    selectedComp && selectedPatch ? selectedPatch : null,
+  );
 
   if (!selectedComp) {
     return (
@@ -31,6 +34,24 @@ export default function StatsCompPatch({ selectedComp }) {
     );
   }
 
+  if (!selectedPatch) {
+    return (
+      <Box
+        bgcolor="background.paper"
+        border="1px solid #ccc"
+        borderRadius={2}
+        boxShadow={2}
+        width="100%"
+        p={2}
+      >
+        <Typography variant="h6">No patch selected</Typography>
+        <Typography variant="body2">
+          Please select a patch to view statistics for {selectedComp}.
+        </Typography>
+      </Box>
+    );
+  }
+
   if (loading) return <CircularProgress />;
   if (!stats.length) {
     return (
@@ -43,7 +64,7 @@ export default function StatsCompPatch({ selectedComp }) {
         p={2}
       >
         <Typography variant="h6">
-          No stats available for {selectedComp}
+          No stats available for {selectedComp} on patch {selectedPatch}
         </Typography>
       </Box>
     );
@@ -54,7 +75,6 @@ export default function StatsCompPatch({ selectedComp }) {
       bgcolor="background.paper"
       border="1px solid #ccc"
       borderRadius={1}
-  
       width="100%"
       p={2}
     >

@@ -1,34 +1,33 @@
 import { useEffect, useState } from "react";
 
-export function useStatsComp(compName) {
+export function useStatsComp(compName, patchNumber) {
   const [stats, setStats] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!compName) {
+    if (!compName || !patchNumber) {
       setStats([]);
-      setLoading(false);
       return;
     }
 
     const fetchStats = async () => {
+      setLoading(true);
       try {
         const res = await fetch(
-          `https://localhost:7032/api/stats/comp/${compName}`,
+          `https://localhost:7032/api/stats/comp/${compName}/patch/${patchNumber}`,
         );
         const data = await res.json();
         setStats(data);
       } catch (err) {
-        console.error("Erro ao buscar stats da comp:", err);
+        console.error("Erro ao buscar stats:", err);
         setStats([]);
       } finally {
         setLoading(false);
       }
     };
 
-    setLoading(true);
     fetchStats();
-  }, [compName]);
+  }, [compName, patchNumber]);
 
   return { stats, loading };
 }

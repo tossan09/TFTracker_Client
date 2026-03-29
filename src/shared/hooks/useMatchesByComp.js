@@ -1,19 +1,15 @@
 import { useEffect, useState } from "react";
 
-export function useMatchesByComp(compName, patchNumber = "all") {
+export function useMatchesByComp(compName, patchNumber) {
   const [matchesByComp, setMatchesByComp] = useState([]);
 
   useEffect(() => {
     if (!compName) return;
+    if (!patchNumber) return;
 
     const fetchMatches = async () => {
       try {
-        let url;
-        if (patchNumber === "all") {
-          url = `https://localhost:7032/matches/comp/${encodeURIComponent(compName)}`;
-        } else {
-          url = `https://localhost:7032/matches/comp/${encodeURIComponent(compName)}/patch/${patchNumber}`;
-        }
+        const url = `https://localhost:7032/matches/comp/${encodeURIComponent(compName)}/patch/${patchNumber}`;
         const res = await fetch(url);
         const data = await res.json();
         setMatchesByComp(data);
