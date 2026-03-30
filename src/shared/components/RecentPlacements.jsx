@@ -11,8 +11,17 @@ export default function RecentPlacements() {
   const safePlacements = placements || [];
 
   return (
-    <Box>
-      <Typography variant="h6">Last 20 Matches</Typography>
+    <Box
+      bgcolor="background.paper"
+      borderRadius={2}
+      boxShadow={2}
+      width="100%"
+      minHeight={280}
+      p={2}
+    >
+      <Typography variant="h6" sx={{ textAlign: "center" }}>
+        Last 20 Matches
+      </Typography>
       <Box display="flex" flexWrap="wrap" gap={1} p={2}>
         {safePlacements.map((placement, index) => (
           <Box

@@ -23,13 +23,13 @@ export default function StatsMatchPatch({ selectedPatch }) {
   return (
     <Box
       bgcolor="background.paper"
-      border="1px solid #ccc"
       borderRadius={2}
       boxShadow={2}
       width="100%"
+      minHeight={280}
       p={2}
     >
-      <Typography variant="h6">Patch {patch.patchNumber}</Typography>
+      <Typography variant="h6" sx={{ textAlign: "center"}}>Patch {patch.patchNumber}</Typography>
       <StatRow label="AVG Placement" value={patch.avgPlacement} />
       <StatRow label="Winrate (%)" value={patch.winratePercent} />
       <StatRow label="Top 4 Rate (%)" value={patch.top4RatePercent} />

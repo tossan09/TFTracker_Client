@@ -1,4 +1,4 @@
-import { Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import {
   BarChart,
   Bar,
@@ -8,7 +8,6 @@ import {
   ResponsiveContainer,
   Cell,
 } from "recharts";
-import { usePlacementRecent } from "../hooks/usePlacementRecent";
 
 const getColor = (placement) => {
   switch (placement) {
@@ -30,34 +29,38 @@ const getColor = (placement) => {
   }
 };
 
-export default function PlacementChart() {
-  const { placements, loading, error } = usePlacementRecent();
-
-  if (loading) return <p>Carregando...</p>;
-  if (error) return <p>{error}</p>;
-
-  const safePlacements = placements || [];
-
+export default function PlacementChart({ placements }) {
   const counts = Array.from({ length: 8 }, (_, i) => ({
     placement: i + 1,
-    count: safePlacements.filter((p) => p === i + 1).length,
+    count: placements.filter((p) => p === i + 1).length,
   }));
 
   return (
     <div>
-      <Typography variant="h6">Placement Frequency</Typography>
-      <ResponsiveContainer width="100%" height={300}>
-        <BarChart data={counts}>
-          <XAxis dataKey="placement" />
-          <YAxis />
-          <Tooltip />
-          <Bar dataKey="count">
-            {counts.map((entry, index) => (
-              <Cell key={`cell-${index}`} fill={getColor(entry.placement)} />
-            ))}
-          </Bar>
-        </BarChart>
-      </ResponsiveContainer>
+      <Box
+        bgcolor="background.paper"
+        borderRadius={2}
+        boxShadow={2}
+        width="100%"
+        minHeight={280}
+        p={2}
+      >
+        <Typography variant="h6" sx={{ textAlign: "center" }}>
+          Placement Frequency
+        </Typography>
+        <ResponsiveContainer width="100%" height={300}>
+          <BarChart data={counts}>
+            <XAxis dataKey="placement" />
+            <YAxis />
+            <Tooltip />
+            <Bar dataKey="count">
+              {counts.map((entry, index) => (
+                <Cell key={`cell-${index}`} fill={getColor(entry.placement)} />
+              ))}
+            </Bar>
+          </BarChart>
+        </ResponsiveContainer>
+      </Box>
     </div>
   );
 }
