@@ -20,33 +20,17 @@ export default function StatsCompPatch({ selectedComp, selectedPatch }) {
     return (
       <Box
         bgcolor="background.paper"
-        border="1px solid #ccc"
         borderRadius={2}
         boxShadow={2}
         width="100%"
+        minHeight={300}
         p={2}
       >
-        <Typography variant="h6">No comp selected</Typography>
+        <Typography variant="h6" sx={{ textAlign: "center" }}>
+          No comp selected
+        </Typography>
         <Typography variant="body2">
           Please select a composition to view its statistics.
-        </Typography>
-      </Box>
-    );
-  }
-
-  if (!selectedPatch) {
-    return (
-      <Box
-        bgcolor="background.paper"
-        border="1px solid #ccc"
-        borderRadius={2}
-        boxShadow={2}
-        width="100%"
-        p={2}
-      >
-        <Typography variant="h6">No patch selected</Typography>
-        <Typography variant="body2">
-          Please select a patch to view statistics for {selectedComp}.
         </Typography>
       </Box>
     );
@@ -57,10 +41,10 @@ export default function StatsCompPatch({ selectedComp, selectedPatch }) {
     return (
       <Box
         bgcolor="background.paper"
-        border="1px solid #ccc"
         borderRadius={2}
         boxShadow={2}
         width="100%"
+        minHeight={300}
         p={2}
       >
         <Typography variant="h6">
@@ -73,9 +57,10 @@ export default function StatsCompPatch({ selectedComp, selectedPatch }) {
   return (
     <Box
       bgcolor="background.paper"
-      border="1px solid #ccc"
       borderRadius={1}
+      boxShadow={2}
       width="100%"
+      maxHeight={300}
       p={2}
     >
       <Typography variant="h6">Comp {stats[0].compName}</Typography>

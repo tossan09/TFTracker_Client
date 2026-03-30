@@ -24,7 +24,7 @@ export default function CompMinTable({ onSelectComp }) {
     <>
       <TableContainer
         component={Paper}
-        sx={{ maxHeight: 300, overflow: "auto" }}
+        sx={{ maxHeight: 300, minHeight: 300, overflow: "auto" }}
       >
         <Table
           size="small"
