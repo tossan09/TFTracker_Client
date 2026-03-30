@@ -3,6 +3,8 @@ import { usePatches } from "../shared/hooks/usePatches";
 import { Grid } from "@mui/material";
 import MatchFullTable from "../shared/components/MatchFullTable";
 import StatsMatchPatch from "../shared/components/StatsMatchPatch";
+import RecentPlacements from "../shared/components/RecentPlacements";
+import PlacementChart from "../shared/components/PlacementChart";
 
 export default function CompDetailsPage() {
   const [selectedPatch, setSelectedPatch] = useState("");
@@ -13,15 +15,21 @@ export default function CompDetailsPage() {
   }, [patchNumber]);
 
   return (
-      <Grid container spacing={2}>
-        <Grid size={12}>
-          <MatchFullTable
-            onPatchChange={(value) => setSelectedPatch(String(value))}
-          />
-        </Grid>
-        <Grid size={6}>
-          <StatsMatchPatch selectedPatch={selectedPatch} />
-        </Grid>
+    <Grid container spacing={2}>
+      <Grid size={12}>
+        <MatchFullTable
+          onPatchChange={(value) => setSelectedPatch(String(value))}
+        />
       </Grid>
-    );
+      <Grid size={6}>
+        <StatsMatchPatch selectedPatch={selectedPatch} />
+      </Grid>
+      <Grid size={6}>
+        <RecentPlacements selectedPatch={selectedPatch} />
+      </Grid>
+      <Grid size={12}>
+        <PlacementChart selectedPatch={selectedPatch} />
+      </Grid>
+    </Grid>
+  );
 }

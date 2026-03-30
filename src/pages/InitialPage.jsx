@@ -3,6 +3,8 @@ import { usePatches } from "../shared/hooks/usePatches";
 import { Grid } from "@mui/material";
 import MatchMinTable from "../shared/components/MatchMinTable";
 import StatsMatchPatch from "../shared/components/StatsMatchPatch";
+import PlacementChart from "../shared/components/PlacementChart";
+import RecentPlacements from "../shared/components/RecentPlacements";
 
 export default function InitialPage() {
   const [selectedPatch, setSelectedPatch] = useState("");
@@ -21,6 +23,12 @@ export default function InitialPage() {
       </Grid>
       <Grid size={6}>
         <StatsMatchPatch selectedPatch={selectedPatch} />
+      </Grid>
+      <Grid size={6}>
+        <RecentPlacements selectedPatch={selectedPatch} />
+      </Grid>
+      <Grid size={12}>
+        <PlacementChart selectedPatch={selectedPatch} />
       </Grid>
     </Grid>
   );
