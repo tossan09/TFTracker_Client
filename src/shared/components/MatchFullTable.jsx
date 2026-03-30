@@ -44,9 +44,14 @@ import { useMatches } from "../hooks/useMatches";
 import { usePatches } from "../hooks/usePatches";
 import { Link } from "react-router-dom";
 
-export default function MatchFullTable() {
+export default function MatchFullTable({ onPatchChange }) {
   const { patches, patchNumber, setPatchNumber } = usePatches();
   const { matches, addMatch, deleteMatch } = useMatches(patchNumber);
+
+  const handlePatchChange = (e) => {
+    setPatchNumber(e.target.value);
+    onPatchChange(e.target.value);
+  };
 
   //props alert
   const [alert, setAlert] = useState({
@@ -127,7 +132,7 @@ export default function MatchFullTable() {
               <StyledTableCell align="center">
                 <Select
                   value={patchNumber}
-                  onChange={(e) => setPatchNumber(e.target.value)}
+                  onChange={handlePatchChange}
                   size="small"
                   displayEmpty
                   renderValue={() => "Patch"}

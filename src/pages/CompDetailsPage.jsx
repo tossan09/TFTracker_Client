@@ -1,5 +1,27 @@
+import { useEffect, useState } from "react";
+import { usePatches } from "../shared/hooks/usePatches";
+import { Grid } from "@mui/material";
 import MatchFullTable from "../shared/components/MatchFullTable";
+import StatsMatchPatch from "../shared/components/StatsMatchPatch";
 
 export default function CompDetailsPage() {
-  return <MatchFullTable />;
+  const [selectedPatch, setSelectedPatch] = useState("");
+  const { patchNumber } = usePatches();
+
+  useEffect(() => {
+    setSelectedPatch(patchNumber);
+  }, [patchNumber]);
+
+  return (
+      <Grid container spacing={2}>
+        <Grid size={12}>
+          <MatchFullTable
+            onPatchChange={(value) => setSelectedPatch(String(value))}
+          />
+        </Grid>
+        <Grid size={6}>
+          <StatsMatchPatch selectedPatch={selectedPatch} />
+        </Grid>
+      </Grid>
+    );
 }
