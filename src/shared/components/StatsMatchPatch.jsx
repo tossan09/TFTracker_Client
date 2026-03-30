@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { Box, Typography, CircularProgress } from "@mui/material";
 import { useStats } from "../hooks/useStats";
 

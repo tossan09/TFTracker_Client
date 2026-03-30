@@ -29,7 +29,7 @@ export default function InitialPage() {
         <StatsMatchPatch selectedPatch={selectedPatch} />
       </Grid>
       <Grid size={6}>
-        <RecentPlacements />
+        <RecentPlacements selectedPatch={selectedPatch}/>
       </Grid>
       <Grid size={12}>
         <PlacementChart placements={placements}  />
