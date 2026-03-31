@@ -85,7 +85,7 @@ export default function SetTable() {
           <TableBody>
             {sets.map((s) => (
               <StyledTableRowComp key={s.id}>
-                <StyledTableCellComp></StyledTableCellComp>
+                <StyledTableCellComp>{s.id}</StyledTableCellComp>
                 <StyledTableCellComp>{s.setNumber}</StyledTableCellComp>
               </StyledTableRowComp>
             ))}

@@ -1,5 +1,5 @@
-import { Box, Typography, CircularProgress } from "@mui/material";
 import { useStats } from "../hooks/useStats";
+import { Box, Typography, CircularProgress } from "@mui/material";
 
 const StatRow = ({ label, value }) => (
   <Box display="flex" justifyContent="space-between" p="6px 10px">

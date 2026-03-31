@@ -6,7 +6,6 @@ import {
   YAxis,
   Tooltip,
   ResponsiveContainer,
-  Cell,
 } from "recharts";
 
 const getColor = (placement) => {
@@ -36,31 +35,40 @@ export default function PlacementChart({ placements }) {
   }));
 
   return (
-    <div>
-      <Box
-        bgcolor="background.paper"
-        borderRadius={2}
-        boxShadow={2}
-        width="100%"
-        minHeight={280}
-        p={2}
-      >
-        <Typography variant="h6" sx={{ textAlign: "center" }}>
-          Placement Frequency
-        </Typography>
-        <ResponsiveContainer width="100%" height={300}>
-          <BarChart data={counts}>
-            <XAxis dataKey="placement" />
-            <YAxis />
-            <Tooltip />
-            <Bar dataKey="count">
-              {counts.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={getColor(entry.placement)} />
-              ))}
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
-      </Box>
-    </div>
+    <Box
+      bgcolor="background.paper"
+      borderRadius={2}
+      boxShadow={2}
+      width="100%"
+      minHeight={280}
+      p={2}
+    >
+      <Typography variant="h6" sx={{ textAlign: "center" }}>
+        Placement Frequency
+      </Typography>
+      <ResponsiveContainer width="100%" height={300}>
+        <BarChart data={counts}>
+          <XAxis dataKey="placement" />
+          <YAxis />
+          <Tooltip />
+          <Bar
+            dataKey="count"
+            shape={(props) => {
+              const { x, y, width, height, payload } = props;
+              return (
+                <rect
+                  x={x}
+                  y={y}
+                  width={width}
+                  height={height}
+                  fill={getColor(payload.placement)}
+                  rx={4}
+                />
+              );
+            }}
+          />
+        </BarChart>
+      </ResponsiveContainer>
+    </Box>
   );
 }

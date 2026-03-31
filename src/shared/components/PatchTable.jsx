@@ -87,7 +87,7 @@ export default function PatchTable() {
           <TableBody>
             {patches.map((p) => (
               <StyledTableRowComp key={p.id}>
-                <StyledTableCellComp></StyledTableCellComp>
+                <StyledTableCellComp>{p.id}</StyledTableCellComp>
                 <StyledTableCellComp>{p.patch_number}</StyledTableCellComp>
                 <StyledTableCellComp>{p.set_id}</StyledTableCellComp>
               </StyledTableRowComp>

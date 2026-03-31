@@ -91,6 +91,7 @@ export default function AddCompDialog({ open, onClose, onSave }) {
             displayEmpty
             sx={{ width: 200 }}
           >
+            <MenuItem value="Flex">Flex</MenuItem>
             <MenuItem value="Fast 9">Fast 9</MenuItem>
             <MenuItem value="Fast 8">Fast 8</MenuItem>
             <MenuItem value="Reroll 7">Reroll 7</MenuItem>
