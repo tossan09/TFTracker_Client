@@ -3,9 +3,8 @@ import { usePlacementRecent } from "../hooks/usePlacementRecent";
 import { PlacementIconRow } from "./tablesComponents/PlacementIconRow";
 
 export default function RecentPlacements({selectedPatch}) {
-  const { placements, loading, error } = usePlacementRecent(selectedPatch);
+  const { placements, error } = usePlacementRecent(selectedPatch);
 
-  if (loading) return <p>Carregando...</p>;
   if (error) return <p>{error}</p>;
 
   const safePlacements = placements || [];

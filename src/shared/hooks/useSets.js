@@ -18,22 +18,29 @@ export function useSets() {
 
   const addSet = async (newSet) => {
     try {
+      const token = sessionStorage.getItem("token");
       const response = await fetch("https://localhost:7032/api/set", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
         body: JSON.stringify(newSet),
       });
 
       if (!response.ok) {
-        throw new Error("Erro ao adicionar set");
+        if (response.status === 401 || response.status === 403) {
+          return { success: false, message: "Permissão insuficiente" };
+        }
+        return { success: false, message: "Erro ao adicionar set" };
       }
 
       const created = await response.json();
       setSets((prev) => [...prev, created]);
-      return true;
+      return { success: true, message: "Set adicionado!" };
     } catch (err) {
       console.error(err);
-      return false;
+      return { success: false, message: err.message };
     }
   };
 

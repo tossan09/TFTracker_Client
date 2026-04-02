@@ -18,22 +18,29 @@ export function usePatches() {
 
   const addPatch = async (newPatch) => {
     try {
+      const token = sessionStorage.getItem("token");
       const response = await fetch("https://localhost:7032/api/patches", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
         body: JSON.stringify(newPatch),
       });
 
       if (!response.ok) {
-        throw new Error("Erro ao adicionar patch");
+        if (response.status === 401 || response.status === 403) {
+          return { success: false, message: "Permissão insuficiente" };
+        }
+        return { success: false, message: "Erro ao adicionar patch" };
       }
 
       const created = await response.json();
       setPatches((prev) => [...prev, created]);
-      return true;
+      return { success: true, message: "Patch adicionado!" };
     } catch (err) {
       console.error(err);
-      return false;
+      return { success: false, message: err.message };
     }
   };
 

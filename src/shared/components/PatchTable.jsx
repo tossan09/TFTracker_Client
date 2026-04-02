@@ -16,15 +16,13 @@ import {
   StyledTableCellComp,
   StyledTableRowComp,
 } from "../components/tablesComponents/styledTables";
-import {
-  CompsIcon,
-  SaveItemIcon,
-} from "./tablesComponents/styledIcons";
+import { CompsIcon, SaveItemIcon } from "./tablesComponents/styledIcons";
 import AddPatchDialog from "./addPatchSet/AddPatchDialog";
 
 export default function PatchTable() {
   const { patches, addPatch } = usePatches();
   const [openAddDialog, setOpenAddDialog] = useState(false);
+
   const [alert, setAlert] = useState({
     open: false,
     message: "",
@@ -34,21 +32,17 @@ export default function PatchTable() {
 
   const handleAddPatch = async (FormData) => {
     const a = await addPatch(FormData);
-    if (a === false) {
+    if (a) {
       setOpenAddDialog(true);
       setAlert({
         open: true,
-        message: "Campos obrigatórios não preenchidos!",
-        severity: "error",
+        message: a.message,
+        severity: a.success ? "success" : "error",
         variant: "filled",
       });
-    } else {
-      setAlert({
-        open: true,
-        message: "Patch Adicionado!",
-        severity: "success",
-        variant: "filled",
-      });
+      if (!a.success) {
+        setOpenAddDialog(true);
+      }
     }
   };
 

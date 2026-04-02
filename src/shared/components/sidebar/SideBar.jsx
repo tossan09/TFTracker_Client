@@ -22,8 +22,10 @@ import {
   FullMatchIcon,
   PatchSetIcon,
   TournamentIcon,
-  OpenSidebarIcon
+  OpenSidebarIcon,
 } from "../tablesComponents/styledIcons.js";
+import LoginIcon from "@mui/icons-material/Login";
+import LoginDialog from "./LoginDialog.jsx";
 
 export default function Sidebar({ children }) {
   const theme = useTheme();
@@ -35,6 +37,9 @@ export default function Sidebar({ children }) {
   const handleClick = () => {
     setOpen(!open);
   };
+
+  //login
+  const [openLogin, setOpenLogin] = React.useState(false);
 
   return (
     <>
@@ -140,6 +145,20 @@ export default function Sidebar({ children }) {
               {sidebarOpen && <ListItemText primary="Tournament" />}
             </ListItemButton>
           </Box>
+          <Box >
+            <ListItemButton
+              onClick={() => setOpenLogin(true)}
+              sx={{
+                backgroundColor: "#333131",
+                "&:hover": { backgroundColor: "#8a8787" },
+              }}
+            >
+              <ListItemIcon>
+                <LoginIcon />
+              </ListItemIcon>
+              {sidebarOpen && <ListItemText primary="Login" />}
+            </ListItemButton>
+          </Box>
         </Box>
       </Drawer>
 
@@ -149,6 +168,8 @@ export default function Sidebar({ children }) {
       >
         {children}
       </Box>
+
+      <LoginDialog open={openLogin} onClose={() => setOpenLogin(false)} />
     </>
   );
 }

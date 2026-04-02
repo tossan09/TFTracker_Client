@@ -68,28 +68,31 @@ export default function MatchFullTable({ onPatchChange }) {
       setOpenDialog(false);
       setAlert({
         open: true,
-        message: "Partida Excluida com sucesso!",
-        severity: "info",
+        message: d.message,
+        severity: d.success ? "info" : "error",
         variant: "filled",
       });
+      if (d.success) {
+        setOpenDialog(false);
+      }
     }
   };
 
   // add & alert
   const handleAddMatch = async (FormData) => {
     const a = await addMatch(FormData);
-    if (a === false) {
+    if (!a.success) {
       setOpenAddDialog(true);
       setAlert({
         open: true,
-        message: "Campos obrigatórios não preenchidos!",
+        message: a.message,
         severity: "error",
         variant: "filled",
       });
     } else {
       setAlert({
         open: true,
-        message: "Partida Adicionada!",
+        message: a.message,
         severity: "success",
         variant: "filled",
       });
@@ -115,7 +118,7 @@ export default function MatchFullTable({ onPatchChange }) {
         component={Paper}
         sx={{ maxHeight: 450, overflow: "auto" }}
       >
-        <Table  aria-label="matches full table" >
+        <Table aria-label="matches full table">
           <TableHead>
             <TableRow>
               <StyledTableCell align="center">
@@ -148,7 +151,7 @@ export default function MatchFullTable({ onPatchChange }) {
                   ))}
                 </Select>
               </StyledTableCell>
-              <StyledTableCell >
+              <StyledTableCell>
                 <Link
                   to="/Comps"
                   style={{ textDecoration: "none", color: "inherit" }}

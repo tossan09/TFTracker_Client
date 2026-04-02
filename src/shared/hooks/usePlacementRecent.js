@@ -2,14 +2,12 @@ import { useEffect, useState } from "react";
 
 export function usePlacementRecent(patchNumber) {
   const [placements, setPlacements] = useState([]);
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     const fetchPlacements = async () => {
 
       if(!patchNumber) return;
-      setLoading(true);
       setError(null);
 
       try {
@@ -26,12 +24,10 @@ export function usePlacementRecent(patchNumber) {
       } catch (err) {
         console.error("error fetching placement:", err);
         setPlacements([]);
-      } finally {
-        setLoading(false);
       }
     };
     fetchPlacements();
   }, [patchNumber]);
 
-  return { placements, loading, error };
+  return { placements, error };
 }

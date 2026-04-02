@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 
 export function useCompBySet(selectedSetNumber) {
   const [comps, setComps] = useState([]);
-  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     if (selectedSetNumber) {
@@ -16,14 +15,22 @@ export function useCompBySet(selectedSetNumber) {
   // remover comp
   const deleteComp = async (id) => {
     try {
+      const token = sessionStorage.getItem("token");
       const res = await fetch(`https://localhost:7032/comps/${id}`, {
         method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
       });
-      if (res.ok) {
-        setComps((prev) => prev.filter((c) => c.id !== id));
-        return true;
+      if (!res.ok) {
+        if (res.status === 401 || res.status === 403) {
+          return { success: false, message: "Permissão insuficiente" };
+        }
+        return { success: false, message: "Erro ao excluir composição" };
       }
-      return false;
+      setComps((prev) => prev.filter((c) => c.id !== id));
+      return { success: true, message: "Comp excluída com sucesso!" };
     } catch (err) {
       console.error(err);
       return false;
@@ -32,41 +39,42 @@ export function useCompBySet(selectedSetNumber) {
 
   const addComp = async (formData) => {
     if (!formData.setNumber || !formData.name) {
-      setErrorMessage("Campos obrigatórios não preenchidos");
-      return false;
+      return { success: false, message: "Campos obrigatórios não preenchidos" };
     }
-    setErrorMessage("");
 
     try {
+      const token = sessionStorage.getItem("token");
       const res = await fetch("https://localhost:7032/comps", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
         body: JSON.stringify(formData),
       });
-
+      
       if (!res.ok) {
-        throw new Error("Erro ao adicionar composição");
+        if (res.status === 401 || res.status === 403) {
+          return { success: false, message: "Permissão insuficiente" };
+        }
+        return { success: false, message: "Erro ao adicionar partida" };
       }
-
       await res.json();
       const updateRes = await fetch(
         `https://localhost:7032/comps/set/${selectedSetNumber}`,
       );
 
       if (!updateRes.ok) {
-        throw new Error("Erro ao atualizar comps");
+        return { success: false, message: "Erro ao atualizar Comps" };
       }
-
       const updateData = await updateRes.json();
       setComps(updateData);
-
-      return true;
+      return { success: true, message: "Composição adicionada!" };
     } catch (err) {
       console.error(err);
-      setErrorMessage("Erro ao adicionar composição");
-      return false;
+      return { success: false, message: err.message };
     }
   };
 
-  return { comps, deleteComp, addComp, errorMessage };
+  return { comps, deleteComp, addComp };
 }

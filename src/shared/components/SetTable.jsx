@@ -36,21 +36,17 @@ export default function SetTable() {
 
   const handleAddSet = async (FormData) => {
     const a = await addSet(FormData);
-    if (a === false) {
+    if (a) {
       setOpenAddDialog(true);
       setAlert({
         open: true,
-        message: "Campos obrigatórios não preenchidos!",
-        severity: "error",
+        message: a.message,
+        severity: a.success ? "success" : "error",
         variant: "filled",
       });
-    } else {
-      setAlert({
-        open: true,
-        message: "Patch Adicionado!",
-        severity: "success",
-        variant: "filled",
-      });
+      if (!a.success) {
+        setOpenAddDialog(true);
+      }
     }
   };
 

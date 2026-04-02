@@ -44,18 +44,18 @@ export default function CompFullTable() {
   // add & alert
   const handleAddComp = async (FormData) => {
     const a = await addComp(FormData);
-    if (a === false) {
+    if (!a.success) {
       setOpenAddDialog(true);
       setAlert({
         open: true,
-        message: "Campos obrigatórios não preenchidos!",
+        message: a.message,
         severity: "error",
         variant: "filled",
       });
     } else {
       setAlert({
         open: true,
-        message: "composição Adicionada!",
+        message: a.message,
         severity: "success",
         variant: "filled",
       });
@@ -69,18 +69,13 @@ export default function CompFullTable() {
       setOpenDialog(false);
       setAlert({
         open: true,
-        message: "Composição excluída com sucesso!",
-        severity: "info",
+        message: d.message,
+        severity: d.success ? "info" : "error",
         variant: "filled",
       });
-    } else {
-      setOpenDialog(true);
-      setAlert({
-        open: true,
-        message: "Erro ao excluir composição!",
-        severity: "error",
-        variant: "filled",
-      });
+      if (d.success) {
+        setOpenDialog(false);
+      }
     }
   };
 
@@ -97,10 +92,7 @@ export default function CompFullTable() {
 
   return (
     <>
-      <TableContainer
-        component={Paper}
-        sx={{  overflow: "auto" }}
-      >
+      <TableContainer component={Paper} sx={{ overflow: "auto" }}>
         <Table stickyHeader sx={{ minWidth: 600 }} aria-label="comps table">
           <TableHead>
             <TableRow>
