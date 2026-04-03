@@ -105,7 +105,7 @@ export default function Sidebar({ children }) {
                 <ListItemIcon>
                   <MatchIcon />
                 </ListItemIcon>
-                {sidebarOpen && <ListItemText primary="Match" />}
+                {sidebarOpen && <ListItemText primary="Stats" />}
                 {sidebarOpen && (open ? <ExpandLess /> : <ExpandMore />)}
               </ListItemButton>
               <Collapse in={open} timeout="auto" unmountOnExit>
@@ -118,34 +118,33 @@ export default function Sidebar({ children }) {
                     <ListItemIcon>
                       <FullMatchIcon />
                     </ListItemIcon>
-                    {sidebarOpen && <ListItemText primary="Full Match" />}
+                    {sidebarOpen && <ListItemText primary="Match" />}
+                  </ListItemButton>
+                  <ListItemButton component={Link} to="/comps" sx={{ pl: 4 }}>
+                    <ListItemIcon>
+                      <CompsIcon />
+                    </ListItemIcon>
+                    {sidebarOpen && <ListItemText primary="Comp" />}
                   </ListItemButton>
                 </List>
               </Collapse>
             </List>
 
-            <ListItemButton component={Link} to="/comps">
-              <ListItemIcon>
-                <CompsIcon />
-              </ListItemIcon>
-              {sidebarOpen && <ListItemText primary="Comps" />}
-            </ListItemButton>
-
             <ListItemButton component={Link} to="/patch">
               <ListItemIcon>
                 <PatchSetIcon />
               </ListItemIcon>
-              {sidebarOpen && <ListItemText primary="Patch Set" />}
+              {sidebarOpen && <ListItemText primary="Edit" />}
             </ListItemButton>
 
             <ListItemButton component={Link} to="/tournament">
               <ListItemIcon>
                 <TournamentIcon />
               </ListItemIcon>
-              {sidebarOpen && <ListItemText primary="Tournament" />}
+              {sidebarOpen && <ListItemText primary="TPC" />}
             </ListItemButton>
           </Box>
-          <Box >
+          <Box>
             <ListItemButton
               onClick={() => setOpenLogin(true)}
               sx={{
