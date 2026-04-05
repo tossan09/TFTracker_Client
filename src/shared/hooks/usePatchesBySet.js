@@ -12,7 +12,7 @@ export function usePatchesBySet(setId, onInitPatch) {
       return;
     }
 
-    fetch(`https://localhost:7032/api/patches/set/${setId}`)
+    fetch(`http://tftracker.com.br:7032/api/patches/set/${setId}`)
       .then((res) => res.json())
       .then((data) => {
         const patchesList = Array.isArray(data) ? data : [];

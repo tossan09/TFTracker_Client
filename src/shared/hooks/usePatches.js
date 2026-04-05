@@ -5,7 +5,7 @@ export function usePatches() {
   const [patchNumber, setPatchNumber] = useState("");
 
   useEffect(() => {
-    fetch("https://localhost:7032/api/patches")
+    fetch("http://tftracker.com.br:7032/api/patches")
       .then((res) => res.json())
       .then((data) => {
         setPatches(data);
@@ -19,7 +19,7 @@ export function usePatches() {
   const addPatch = async (newPatch) => {
     try {
       const token = sessionStorage.getItem("token");
-      const response = await fetch("https://localhost:7032/api/patches", {
+      const response = await fetch("http://tftracker.com.br:7032/api/patches", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

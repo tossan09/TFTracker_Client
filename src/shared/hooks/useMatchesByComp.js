@@ -9,7 +9,7 @@ export function useMatchesByComp(compName, patchNumber) {
 
     const fetchMatches = async () => {
       try {
-        const url = `https://localhost:7032/matches/comp/${encodeURIComponent(compName)}/patch/${patchNumber}`;
+        const url = `http://tftracker.com.br:7032/matches/comp/${encodeURIComponent(compName)}/patch/${patchNumber}`;
         const res = await fetch(url);
         const data = await res.json();
         setMatchesByComp(data);

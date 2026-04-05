@@ -5,7 +5,7 @@ export function useSets() {
   const [setId, setSetId] = useState("");
 
   useEffect(() => {
-    fetch("https://localhost:7032/api/set")
+    fetch("http://tftracker.com.br:7032/api/set")
       .then((res) => res.json())
       .then((data) => {
         setSets(data);
@@ -19,7 +19,7 @@ export function useSets() {
   const addSet = async (newSet) => {
     try {
       const token = sessionStorage.getItem("token");
-      const response = await fetch("https://localhost:7032/api/set", {
+      const response = await fetch("http://tftracker.com.br:7032/api/set", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

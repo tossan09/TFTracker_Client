@@ -5,7 +5,7 @@ export function useCompBySet(selectedSetNumber) {
 
   useEffect(() => {
     if (selectedSetNumber) {
-      fetch(`https://localhost:7032/comps/set/${selectedSetNumber}`)
+      fetch(`http://tftracker.com.br:7032/comps/set/${selectedSetNumber}`)
         .then((res) => res.json())
         .then((data) => setComps(data))
         .catch((err) => console.error("erro ao encontrar sets:", err));
@@ -16,7 +16,7 @@ export function useCompBySet(selectedSetNumber) {
   const deleteComp = async (id) => {
     try {
       const token = sessionStorage.getItem("token");
-      const res = await fetch(`https://localhost:7032/comps/${id}`, {
+      const res = await fetch(`http://tftracker.com.br:7032/comps/${id}`, {
         method: "DELETE",
         headers: {
           "Content-Type": "application/json",
@@ -44,7 +44,7 @@ export function useCompBySet(selectedSetNumber) {
 
     try {
       const token = sessionStorage.getItem("token");
-      const res = await fetch("https://localhost:7032/comps", {
+      const res = await fetch("http://tftracker.com.br:7032/comps", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -52,7 +52,7 @@ export function useCompBySet(selectedSetNumber) {
         },
         body: JSON.stringify(formData),
       });
-      
+
       if (!res.ok) {
         if (res.status === 401 || res.status === 403) {
           return { success: false, message: "Permissão insuficiente" };
@@ -61,7 +61,7 @@ export function useCompBySet(selectedSetNumber) {
       }
       await res.json();
       const updateRes = await fetch(
-        `https://localhost:7032/comps/set/${selectedSetNumber}`,
+        `http://tftracker.com.br:7032/comps/set/${selectedSetNumber}`,
       );
 
       if (!updateRes.ok) {

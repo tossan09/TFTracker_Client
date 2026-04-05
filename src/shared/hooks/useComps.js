@@ -9,7 +9,7 @@ export function useComps(selectedSet) {
       return;
     }
 
-    fetch(`https://localhost:7032/comps/byPatch/${selectedSet}`)
+    fetch(`http://tftracker.com.br:7032/comps/byPatch/${selectedSet}`)
       .then((res) => res.json())
       .then((data) => setComps(Array.isArray(data) ? data : []))
       .catch((err) => {

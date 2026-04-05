@@ -63,7 +63,7 @@ export default function Sidebar({ children }) {
             {sidebarOpen && (
               <Avatar
                 sx={{ height: theme.spacing(12), width: theme.spacing(12) }}
-                src="public/zoe.webp"
+                src="/img/zoe.webp"
               />
             )}
           </Box>

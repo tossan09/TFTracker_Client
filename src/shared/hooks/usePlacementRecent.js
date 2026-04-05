@@ -6,12 +6,13 @@ export function usePlacementRecent(patchNumber) {
 
   useEffect(() => {
     const fetchPlacements = async () => {
-
-      if(!patchNumber) return;
+      if (!patchNumber) return;
       setError(null);
 
       try {
-        const res = await fetch(`https://localhost:7032/matches/placement/${patchNumber}`);
+        const res = await fetch(
+          `http://tftracker.com.br:7032/matches/placement/${patchNumber}`,
+        );
         if (!res.ok) {
           const t = await res.text();
           console.warn("Failed to fetch placements:", t);
@@ -20,7 +21,7 @@ export function usePlacementRecent(patchNumber) {
         }
 
         const data = await res.json();
-        setPlacements(data.map(m => m.placement));
+        setPlacements(data.map((m) => m.placement));
       } catch (err) {
         console.error("error fetching placement:", err);
         setPlacements([]);

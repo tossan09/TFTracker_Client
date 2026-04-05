@@ -14,7 +14,7 @@ export function useStatsComp(compName, patchNumber) {
       setLoading(true);
       try {
         const res = await fetch(
-          `https://localhost:7032/api/stats/comp/${compName}/patch/${patchNumber}`,
+          `http://tftracker.com.br:7032/api/stats/comp/${compName}/patch/${patchNumber}`,
         );
         const data = await res.json();
         setStats(data);

@@ -6,7 +6,7 @@ export function useMatches(patchNumber) {
 
   useEffect(() => {
     if (patchNumber) {
-      fetch(`https://localhost:7032/matches/patch/${patchNumber}`)
+      fetch(`http://tftracker.com.br:7032/matches/patch/${patchNumber}`)
         .then((res) => res.json())
         .then((data) => setMatches(data))
         .catch((err) => console.error("Erro ao buscar matches:", err));
@@ -17,7 +17,7 @@ export function useMatches(patchNumber) {
   const deleteMatch = async (id) => {
     try {
       const token = sessionStorage.getItem("token");
-      const res = await fetch(`https://localhost:7032/matches/${id}`, {
+      const res = await fetch(`http://tftracker.com.br:7032/matches/${id}`, {
         method: "DELETE",
         headers: {
           "Content-Type": "application/json",
@@ -46,7 +46,7 @@ export function useMatches(patchNumber) {
 
     try {
       const token = sessionStorage.getItem("token");
-      const res = await fetch("https://localhost:7032/matches", {
+      const res = await fetch("http://tftracker.com.br:7032/matches", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -63,7 +63,7 @@ export function useMatches(patchNumber) {
       await res.json();
 
       const updateRes = await fetch(
-        `https://localhost:7032/matches/patch/${patchNumber}`,
+        `http://tftracker.com.br:7032/matches/patch/${patchNumber}`,
       );
       if (!updateRes.ok) {
         return { success: false, message: "Erro ao atualizar partidas" };

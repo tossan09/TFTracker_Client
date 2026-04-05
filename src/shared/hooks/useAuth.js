@@ -1,7 +1,7 @@
 export default function useAuth() {
   const login = async (username, password) => {
     try {
-      const res = await fetch("https://localhost:7032/auth/login", {
+      const res = await fetch("http://tftracker.com.br:7032/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password }),
